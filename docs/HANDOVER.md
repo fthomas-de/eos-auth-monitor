@@ -11,15 +11,13 @@ one section), not at session start.
 
 ## State
 
-- Version: `0.1.3`, 2026-12-02 (spy and GM tags from one partial each, the
-  same everywhere; GM transactions mark the account but are counted by
-  characters; Capital in contract with the problem triangle; spy and GM tags
-  in the Character Audit lists).
+- Version: `0.1.4`, 2026-12-02 (the *My account* widget counts
+  "Characters: 2", as *My Corporation* does).
 - Deployed: `0.1.0` runs in production (the user, 2026-11-28), next to eos-tax
   0.4.31 (with `eos_tax.api`). Production counts as up to date. Not deployed
   yet: `0.1.1` (needs eos-tax 0.4.31+ and eos-spy-network 0.1.10+, else the
-  "could not be read" notice), `0.1.2` and `0.1.3`; none needs a migration,
-  `collectstatic` or a snapshot rebuild.
+  "could not be read" notice), `0.1.2`, `0.1.3` and `0.1.4`; none needs a
+  migration, `collectstatic` or a snapshot rebuild.
 - What the app does today: it shows the problem accounts and Corporations of
   one Alliance - incomplete corptools audits, missing corptools and
   aa-structures tokens, Directors without a full Corporation token, linked
@@ -62,13 +60,13 @@ calls), `snapshot.py` (builds the JSON, `tasks.update_snapshot`),
   2026-11-26). Ideas offered, not asked for: the number of mains behind a
   tile's share as tooltip; a minimum of days in EVE before a main counts; the
   red below 60 % may read as a problem.
-- **0.1.2 and 0.1.3 not checked in the browser yet**: Capital in contract
+- **0.1.2 to 0.1.4 not checked in the browser yet**: Capital in contract
   (triangle, red card), the GM numbers by characters, the tags in the
-  Character Audit lists. The smart filter stays without spy and GM (the
-  user's choice, 2026-12-02).
-- **Dashboard widgets count in two styles**: *My account* "1 character",
-  *My Corporation* "Characters: 1" (it mixes Mains and Characters). Offered
-  to use the prefix style in both; not decided.
+  Character Audit lists, the widgets' counts. The smart filter stays without
+  spy and GM (the user's choice, 2026-12-02).
+- **Notice to members not on the widgets**: `member-notice.html` shows only
+  on *My account* and *My Corporation*; the widgets get no `config`. Offered
+  (2026-12-02), not decided.
 
 ## Dev instance
 

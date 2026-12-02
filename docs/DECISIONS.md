@@ -191,6 +191,8 @@ section.
   as lines (*My account* counts characters, *My Corporation* as its to-do
   list), for the viewers the pages show them to; they turn the border red, as
   on a main's card. A failure there is logged only, no notice on the dashboard.
+- Both widgets count with the unit in front ("Characters: 2", "Mains: 3"),
+  never "2 characters": *My Corporation* mixes Mains and Characters.
 
 ## CharLink
 
