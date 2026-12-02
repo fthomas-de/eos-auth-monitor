@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: eos-auth-monitor\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-02 18:38+0000\n"
-"PO-Revision-Date: 2026-12-02 18:38+0000\n"
+"POT-Creation-Date: 2026-12-02 19:06+0000\n"
+"PO-Revision-Date: 2026-12-02 19:06+0000\n"
 "Last-Translator: eos-auth-monitor\n"
 "Language-Team: de\n"
 "Language: de\n"
@@ -776,7 +776,7 @@ msgid "None of your characters has a problem."
 msgstr "Keiner deiner Characters hat ein Problem."
 
 #: templates/eos_auth_monitor/account.html:143
-#: templates/eos_auth_monitor/dashboard.own.html:57
+#: templates/eos_auth_monitor/dashboard.own.html:49
 msgid "No character of this account has a problem."
 msgstr "Kein Character dieses Accounts hat ein Problem."
 
@@ -1035,6 +1035,10 @@ msgstr "Mains"
 #: templates/eos_auth_monitor/dashboard.corporation.html:35
 #: templates/eos_auth_monitor/dashboard.corporation.html:42
 #: templates/eos_auth_monitor/dashboard.corporation.html:48
+#: templates/eos_auth_monitor/dashboard.own.html:23
+#: templates/eos_auth_monitor/dashboard.own.html:29
+#: templates/eos_auth_monitor/dashboard.own.html:36
+#: templates/eos_auth_monitor/dashboard.own.html:42
 #: templates/eos_auth_monitor/index.html:104
 #: templates/eos_auth_monitor/index.html:146
 #: templates/eos_auth_monitor/partials/corporation-header.html:19
@@ -1047,21 +1051,9 @@ msgid "Nothing to do."
 msgstr "Nichts zu tun."
 
 #: templates/eos_auth_monitor/dashboard.corporation.html:61
-#: templates/eos_auth_monitor/dashboard.own.html:63
+#: templates/eos_auth_monitor/dashboard.own.html:55
 msgid "View details"
 msgstr "Details anzeigen"
-
-#: templates/eos_auth_monitor/dashboard.own.html:24
-#: templates/eos_auth_monitor/dashboard.own.html:32
-#: templates/eos_auth_monitor/dashboard.own.html:41
-#: templates/eos_auth_monitor/dashboard.own.html:49
-#: templates/eos_auth_monitor/partials/main-card.html:28
-#, python-format
-msgctxt "EVE jargon"
-msgid "%(counter)s character"
-msgid_plural "%(counter)s characters"
-msgstr[0] "%(counter)s Character"
-msgstr[1] "%(counter)s Characters"
 
 #: templates/eos_auth_monitor/directors.html:8
 msgid ""
@@ -1263,6 +1255,14 @@ msgstr "Hilfe"
 msgctxt "EVE jargon"
 msgid "Main in %(corporation)s"
 msgstr "Main in %(corporation)s"
+
+#: templates/eos_auth_monitor/partials/main-card.html:28
+#, python-format
+msgctxt "EVE jargon"
+msgid "%(counter)s character"
+msgid_plural "%(counter)s characters"
+msgstr[0] "%(counter)s Character"
+msgstr[1] "%(counter)s Characters"
 
 #: templates/eos_auth_monitor/partials/metrics.html:8
 #, python-format

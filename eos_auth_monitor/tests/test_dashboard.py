@@ -90,8 +90,8 @@ class TestOwnWidget(DashboardTestCase):
         self.assertIn('id="eos-auth-monitor-dashboard-own"', html)
         self.assertIn(f"Char {self.member.profile.main_character.character_id}", html)
         # each failed check once, with the number of characters failing it
-        self.assertRegex(html, r"Audit missing</span>\s*<span[^>]*>\s*2 characters")
-        self.assertRegex(html, r"Scopes missing</span>\s*<span[^>]*>\s*1 character\s*<")
+        self.assertRegex(html, r"Audit missing</span>\s*<span[^>]*>Characters: 2<")
+        self.assertRegex(html, r"Scopes missing</span>\s*<span[^>]*>Characters: 1<")
         self.assertIn("border-danger", html)
         self.assertNotIn("border-success", html)
         # none of the other accounts of the Corporation
@@ -216,7 +216,7 @@ class TestScopeWarnings(DashboardTestCase):
         html = render(dashboard_own, self.warned)
 
         self.assertIn('class="card h-100 border-warning"', html)
-        self.assertRegex(html, r'text-bg-warning text-wrap"[^>]*>Scopes missing</span>\s*<span[^>]*>\s*1 character\s*<')
+        self.assertRegex(html, r'text-bg-warning text-wrap"[^>]*>Scopes missing</span>\s*<span[^>]*>Characters: 1<')
 
     def test_should_show_the_corporation_warning_in_the_warning_colour(self):
         html = render(dashboard_corporation, make_user("ceo2", BASIC_ACCESS, corporation_id=2002))
@@ -256,9 +256,9 @@ class TestSpyAndGm(DashboardTestCase):
     def test_should_count_the_own_markers_and_gm_transactions_by_character(self):
         html = render(dashboard_own, self.member)
 
-        self.assertRegex(html, r"Capital in contract</span>\s*<span[^>]*>\s*1 character\s*<")
-        self.assertRegex(html, r"ISK with hostiles</span>\s*<span[^>]*>\s*1 character\s*<")
-        self.assertRegex(html, r"GM transactions</span>\s*<span[^>]*>\s*1 character\s*<")
+        self.assertRegex(html, r"Capital in contract</span>\s*<span[^>]*>Characters: 1<")
+        self.assertRegex(html, r"ISK with hostiles</span>\s*<span[^>]*>Characters: 1<")
+        self.assertRegex(html, r"GM transactions</span>\s*<span[^>]*>Characters: 1<")
         # in eos-spy-network's colour, not as a check
         self.assertIn('<span class="badge text-bg-info text-wrap eos-auth-monitor-spy-tag" title="A capital ship in a contract.">', html)
 
@@ -296,7 +296,7 @@ class TestSpyAndGm(DashboardTestCase):
 
         html = render(dashboard_own, self.member)
 
-        self.assertRegex(html, r"GM transactions</span>\s*<span[^>]*>\s*1 character\s*<")
+        self.assertRegex(html, r"GM transactions</span>\s*<span[^>]*>Characters: 1<")
 
     def test_should_turn_red_for_markers_alone(self):
         fine = make_user("fine", VIEW_OWN, corporation_id=2002)

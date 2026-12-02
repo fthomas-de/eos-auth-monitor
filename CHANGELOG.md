@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.1.4] - 2026-12-02
+
+### Changed
+
+- **The *My account* dashboard widget counts as *My Corporation* does**:
+  "Characters: 2" instead of "2 characters", so both widgets name what they
+  count.
+
 ## [0.1.3] - 2026-12-02
 
 ### Added

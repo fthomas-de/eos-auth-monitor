@@ -20,34 +20,26 @@
                     {% for check, count in account.keyword_counts %}
                         <li class="list-group-item d-flex align-items-center gap-2 px-0">
                             <span class="badge text-bg-danger text-wrap" title="{{ check.description }}">{{ check.label }}</span>
-                            <span class="small text-body-secondary ms-auto text-nowrap">
-                                {% blocktranslate count counter=count context "EVE jargon" %}{{ counter }} character{% plural %}{{ counter }} characters{% endblocktranslate %}
-                            </span>
+                            <span class="small text-body-secondary ms-auto text-nowrap">{% translate "Characters" context "EVE jargon" %}: {{ count }}</span>
                         </li>
                     {% endfor %}
                     {% for check, count in account.warning_counts %}
                         <li class="list-group-item d-flex align-items-center gap-2 px-0 eos-auth-monitor-warning">
                             <span class="badge text-bg-warning text-wrap" title="{{ check.description }}">{{ check.label }}</span>
-                            <span class="small text-body-secondary ms-auto text-nowrap">
-                                {% blocktranslate count counter=count context "EVE jargon" %}{{ counter }} character{% plural %}{{ counter }} characters{% endblocktranslate %}
-                            </span>
+                            <span class="small text-body-secondary ms-auto text-nowrap">{% translate "Characters" context "EVE jargon" %}: {{ count }}</span>
                         </li>
                     {% endfor %}
                     {# eos-spy-network's and eos-tax's findings, for their viewers only #}
                     {% for marker, count in account.spy_counts %}
                         <li class="list-group-item d-flex align-items-center gap-2 px-0 eos-auth-monitor-spy-marker">
                             {% include "eos_auth_monitor/partials/spy-badge.html" %}
-                            <span class="small text-body-secondary ms-auto text-nowrap">
-                                {% blocktranslate count counter=count context "EVE jargon" %}{{ counter }} character{% plural %}{{ counter }} characters{% endblocktranslate %}
-                            </span>
+                            <span class="small text-body-secondary ms-auto text-nowrap">{% translate "Characters" context "EVE jargon" %}: {{ count }}</span>
                         </li>
                     {% endfor %}
                     {% if account.has_gm %}
                         <li class="list-group-item d-flex align-items-center gap-2 px-0 eos-auth-monitor-gm-marker">
                             {% include "eos_auth_monitor/partials/gm-badge.html" %}
-                            <span class="small text-body-secondary ms-auto text-nowrap">
-                                {% blocktranslate count counter=account.gm_names|length context "EVE jargon" %}{{ counter }} character{% plural %}{{ counter }} characters{% endblocktranslate %}
-                            </span>
+                            <span class="small text-body-secondary ms-auto text-nowrap">{% translate "Characters" context "EVE jargon" %}: {{ account.gm_names|length }}</span>
                         </li>
                     {% endif %}
                 </ul>
