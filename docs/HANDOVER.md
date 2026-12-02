@@ -11,13 +11,14 @@ one section), not at session start.
 
 ## State
 
-- Version: `0.1.2`, 2026-12-02 (spy and GM lines on both dashboard widgets;
-  eos-spy-network's *Capital in contract* counts as a problem for the viewers
-  who see it, still shown as a spy tag).
+- Version: `0.1.3`, 2026-12-02 (spy and GM tags from one partial each, the
+  same everywhere; GM transactions mark the account but are counted by
+  characters; Capital in contract with the problem triangle; spy and GM tags
+  in the Character Audit lists).
 - Deployed: `0.1.0` runs in production (the user, 2026-11-28), next to eos-tax
   0.4.31 (with `eos_tax.api`). Production counts as up to date. Not deployed
   yet: `0.1.1` (needs eos-tax 0.4.31+ and eos-spy-network 0.1.10+, else the
-  "could not be read" notice) and `0.1.2`; neither needs a migration,
+  "could not be read" notice), `0.1.2` and `0.1.3`; none needs a migration,
   `collectstatic` or a snapshot rebuild.
 - What the app does today: it shows the problem accounts and Corporations of
   one Alliance - incomplete corptools audits, missing corptools and
@@ -61,9 +62,13 @@ calls), `snapshot.py` (builds the JSON, `tasks.update_snapshot`),
   2026-11-26). Ideas offered, not asked for: the number of mains behind a
   tile's share as tooltip; a minimum of days in EVE before a main counts; the
   red below 60 % may read as a problem.
-- **Capital in contract** (0.1.2): not checked in the browser yet. It counts
-  only at account level - the character's warning triangle, the Character
-  Audit lists and the smart filter (no viewer) leave it out.
+- **0.1.2 and 0.1.3 not checked in the browser yet**: Capital in contract
+  (triangle, red card), the GM numbers by characters, the tags in the
+  Character Audit lists. The smart filter stays without spy and GM (the
+  user's choice, 2026-12-02).
+- **Dashboard widgets count in two styles**: *My account* "1 character",
+  *My Corporation* "Characters: 1" (it mixes Mains and Characters). Offered
+  to use the prefix style in both; not decided.
 
 ## Dev instance
 
