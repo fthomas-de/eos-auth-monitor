@@ -11,21 +11,23 @@ one section), not at session start.
 
 ## State
 
-- Version: `0.1.1`, 2026-11-28 (the fallbacks for older releases are gone:
-  GM transactions need eos-tax 0.4.31 or newer, the spy markers
-  eos-spy-network 0.1.10 or newer; an older one shows the "could not be read"
-  notice).
+- Version: `0.1.2`, 2026-12-02 (spy and GM lines on both dashboard widgets;
+  eos-spy-network's *Capital in contract* counts as a problem for the viewers
+  who see it, still shown as a spy tag).
 - Deployed: `0.1.0` runs in production (the user, 2026-11-28), next to eos-tax
-  0.4.31 (with `eos_tax.api`). Production counts as up to date. `0.1.1` is not
-  deployed yet; it needs no migration, no `collectstatic` and no snapshot
-  rebuild.
+  0.4.31 (with `eos_tax.api`). Production counts as up to date. Not deployed
+  yet: `0.1.1` (needs eos-tax 0.4.31+ and eos-spy-network 0.1.10+, else the
+  "could not be read" notice) and `0.1.2`; neither needs a migration,
+  `collectstatic` or a snapshot rebuild.
 - What the app does today: it shows the problem accounts and Corporations of
   one Alliance - incomplete corptools audits, missing corptools and
   aa-structures tokens, Directors without a full Corporation token, linked
   Discord, Mumble, QQ and Telegram, Active in Mumble - read out of other apps'
   models into a snapshot built by a Celery task. On top it shows eos-spy-network
   markers and eos-tax GM transactions per page view, to viewers with those
-  apps' permissions; a failure there leaves that part out with a notice.
+  apps' permissions, on the pages and the dashboard widgets; a failure there
+  leaves that part out, with a notice on the pages only. Of the markers only
+  *Capital in contract* counts as a problem.
 
 ## Pages
 
@@ -40,7 +42,7 @@ one section), not at session start.
 | Corporation service / Service | as Corporation / `view_all` | Mains linked yes/no, Active in Mumble for Mumble |
 | `character_audit`, `directors/<group>`, `unknown_characters` | `view_all` | Alliance-wide lists behind the cockpit tiles |
 | My account (`own_account`) | `view_own` | The viewer's own account, second person |
-| Dashboard widgets | `view_own` / `basic_access` | *My account*, *My Corporation* |
+| Dashboard widgets | `view_own` / `basic_access` | *My account*, *My Corporation*; spy and GM lines for those apps' viewers |
 | Settings | `manage_settings` | Alliance, thresholds, switches, notice to members |
 | Rebuild / progress / `help_mode` | `view_all` or `manage_settings` / any app permission | POST, JSON, POST |
 
@@ -59,6 +61,9 @@ calls), `snapshot.py` (builds the JSON, `tasks.update_snapshot`),
   2026-11-26). Ideas offered, not asked for: the number of mains behind a
   tile's share as tooltip; a minimum of days in EVE before a main counts; the
   red below 60 % may read as a problem.
+- **Capital in contract** (0.1.2): not checked in the browser yet. It counts
+  only at account level - the character's warning triangle, the Character
+  Audit lists and the smart filter (no viewer) leave it out.
 
 ## Dev instance
 
