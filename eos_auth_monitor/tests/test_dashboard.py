@@ -1,3 +1,5 @@
+from unittest.mock import patch
+
 from django.test import RequestFactory
 from django.urls import reverse
 
@@ -7,6 +9,7 @@ from allianceauth.tests.auth_utils import AuthUtils
 from eos_auth_monitor import auth_hooks
 from eos_auth_monitor.models import Snapshot
 from eos_auth_monitor.permissions import BASIC_ACCESS, VIEW_ALL, VIEW_OWN
+from eos_auth_monitor.sources import gm_transactions, spy_network
 from eos_auth_monitor.views import dashboard_corporation, dashboard_own
 
 from .base import (
@@ -219,6 +222,84 @@ class TestScopeWarnings(DashboardTestCase):
     def test_should_keep_the_widgets_red_with_a_problem_beside_the_warning(self):
         self.assertIn('class="card h-100 border-danger"', render(dashboard_own, self.member))
         self.assertIn('class="card h-100 border-danger"', render(dashboard_corporation, self.ceo))
+
+
+CAPITAL = spy_network.SpyMarker("capital_contracts", "Capital in contract", "A capital ship in a contract.")
+WALLET = spy_network.SpyMarker("wallet", "ISK with hostiles", "Wallet entries with hostiles.")
+
+
+class TestSpyAndGm(DashboardTestCase):
+    """eos-spy-network's markers and eos-tax's GM transactions on both widgets; the readers are stand-ins."""
+
+    def setUp(self):
+        super().setUp()
+        self.markers = {9901: [CAPITAL], 9902: [WALLET]}
+        self.gm_ids = {9902}
+        self.spy_viewer = self.patch(spy_network, "can_view", True)
+        self.spy_markers = self.patch(spy_network, "character_markers", self.markers)
+        self.patch(spy_network, "kinds", ("wallet", "capital_contracts"))
+        self.patch(spy_network, "ceo_corporation_id", None)
+        self.gm_viewer = self.patch(gm_transactions, "can_view", True)
+        self.patch(gm_transactions, "character_ids", self.gm_ids)
+        self.patch(gm_transactions, "ceo_corporation_id", None)
+
+    def patch(self, module, name, value):
+        patcher = patch.object(module, name, return_value=value)
+        self.addCleanup(patcher.stop)
+        return patcher.start()
+
+    def test_should_count_the_own_markers_and_gm_transactions_by_character(self):
+        html = render(dashboard_own, self.member)
+
+        self.assertRegex(html, r"Capital in contract</span>\s*<span[^>]*>\s*1 character\s*<")
+        self.assertRegex(html, r"ISK with hostiles</span>\s*<span[^>]*>\s*1 character\s*<")
+        self.assertRegex(html, r"GM transactions</span>\s*<span[^>]*>\s*1 character\s*<")
+        # in eos-spy-network's colour, not as a check
+        self.assertIn('<span class="badge text-bg-info text-wrap" title="A capital ship in a contract.">', html)
+
+    def test_should_count_the_corporations_markers_and_gm_transactions_as_its_page(self):
+        html = render(dashboard_corporation, self.ceo)
+
+        self.assertRegex(html, r"Capital in contract</span>\s*<span[^>]*>Characters: 1<")
+        self.assertRegex(html, r"ISK with hostiles</span>\s*<span[^>]*>Characters: 1<")
+        self.assertRegex(html, r"GM transactions</span>\s*<span[^>]*>Mains: 1<")
+
+    def test_should_show_nothing_of_them_without_their_permissions(self):
+        self.spy_viewer.return_value = False
+        self.gm_viewer.return_value = False
+
+        for widget, user in ((dashboard_own, self.member), (dashboard_corporation, self.ceo)):
+            with self.subTest(widget.__name__):
+                html = render(widget, user)
+                self.assertNotIn("eos-auth-monitor-spy-todo", html)
+                self.assertNotIn("eos-auth-monitor-gm-todo", html)
+
+    def test_should_leave_the_markers_out_silently_when_eos_spy_network_fails(self):
+        self.spy_markers.side_effect = RuntimeError("eos-spy-network broke")
+
+        # RequestFactory has no message storage: a notice would raise MessageFailure
+        with self.assertLogs("extensions.eos_auth_monitor.views", "ERROR"):
+            html = render(dashboard_own, self.member)
+
+        self.assertNotIn("eos-auth-monitor-spy-todo", html)
+        self.assertIn("eos-auth-monitor-gm-todo", html)
+
+    def test_should_turn_red_for_markers_alone(self):
+        fine = make_user("fine", VIEW_OWN, corporation_id=2002)
+        main_id = fine.profile.main_character.character_id
+        self.snapshot.data["corporations"][1]["accounts"].append(account_row(fine.pk, main_id, corporation_id=2002))
+        self.snapshot.save()
+        self.markers.clear()
+        self.markers[main_id] = [WALLET]
+
+        own = render(dashboard_own, fine)
+        corporation = render(dashboard_corporation, make_user("ceo2", BASIC_ACCESS, corporation_id=2002))
+
+        for html in (own, corporation):
+            self.assertIn('class="card h-100 border-danger"', html)
+            self.assertIn("eos-auth-monitor-spy-todo", html)
+        self.assertNotIn("No character of this account has a problem.", own)
+        self.assertNotIn("Nothing to do.", corporation)
 
 
 class TestDashboardPage(DashboardTestCase):

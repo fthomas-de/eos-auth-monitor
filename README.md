@@ -115,7 +115,10 @@ installed app stores (see [ESI](#esi)). Every check can be switched off.
   services) for holders of `view_own`, and *My Corporation*, the own main's Corporation in short (its problems, each
   to-do group with the number of mains, the unregistered members) for holders
   of `basic_access`; each links to its page in the app and is hidden while the
-  overview has nothing about the viewer
+  overview has nothing about the viewer. Viewers who may see eos-spy-network's
+  markers or eos-tax's GM transactions (see below) get them on both widgets
+  too, counted like the rest, and a red border; if one of those apps fails,
+  its lines are left out without a notice
 - **Notice to members**: a text from the settings page, shown as an info box
   on *My account* and *My Corporation*; no box while it is empty
 - **Settings page**: the Alliance, chosen from a searchable dropdown; a
@@ -129,9 +132,11 @@ installed app stores (see [ESI](#esi)). Every check can be switched off.
   with the characters, a tag per marker on the main's card on the
   Corporation page (the card's border turns red, a main with markers alone
   gets one), and each character's markers on the account page.
-  Each character counts in the Corporation it is in. Only shown: the markers
-  are no problems here and change no count, order, colour, dashboard widget
-  or smart filter; *My account* never shows them
+  Each character counts in the Corporation it is in. The markers are shown
+  only - except *Capital in contract*: it stays a spy tag, but for the
+  viewers who see it the character counts as a problem (problem accounts,
+  counts, order and colours). No marker changes the smart filter; the
+  *My account* page never shows them
 - **eos-tax GM transactions** where
   [eos-tax](https://github.com/fthomas-de/eos-tax) is installed, for viewers
   holding `eos_tax.admin_view` or `eos_tax.gm_bots_access` (eos-tax's own

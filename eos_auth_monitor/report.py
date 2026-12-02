@@ -13,6 +13,7 @@ from django.utils.translation import gettext_lazy as _
 from django.utils.translation import ngettext, pgettext_lazy
 
 from .checks import CHARACTER, CHECKS_BY_KEY, SERVICES_BY_KEY, WARNING_CHECK, Check, Service
+from .sources.spy_network import CAPITAL_CONTRACTS
 
 DIRECTOR_CHECK = "char_director_token_missing"
 
@@ -123,7 +124,8 @@ class Character:
     problems: list[Problem]
     # problems below the setting's threshold (_is_warning): shown in the warning colour, counted nowhere
     warnings: list[Problem] = field(default_factory=list)
-    # eos-spy-network's markers (sources.spy_network.SpyMarker), filled for its viewers only; never a problem
+    # eos-spy-network's markers (sources.spy_network.SpyMarker), filled for its viewers only; a problem only as
+    # Capital in contract (Account.has_capital_contract)
     spy: list = field(default_factory=list)
     # a GM transaction against "GM X" in eos-tax, filled for its viewers only; never a problem
     gm: bool = False
@@ -179,13 +181,22 @@ class Account:
     # other Corporations of the Alliance where the account's alts count; own mains only, display only
     alt_corporations: list[str] = field(default_factory=list)
 
+    def has_capital_contract(self, character: Character) -> bool:
+        """eos-spy-network's *Capital in contract* counts as a problem (the user's choice of 2026-12-01), where the
+        viewer may see it; it still shows as a spy tag, not as a check."""
+        return self.spy_shown and any(marker.kind == CAPITAL_CONTRACTS for marker in character.spy)
+
     @property
     def problem_characters(self) -> list[Character]:
-        return [character for character in self.characters if character.problems]
+        return [
+            character for character in self.characters if character.problems or self.has_capital_contract(character)
+        ]
 
     @property
     def problem_count(self) -> int:
-        return sum(len(character.problems) for character in self.characters)
+        return sum(
+            len(character.problems) + self.has_capital_contract(character) for character in self.characters
+        )
 
     @property
     def has_problems(self) -> bool:
@@ -207,6 +218,19 @@ class Account:
         return list({marker.kind: marker for character in self.characters for marker in character.spy}.values())
 
     @property
+    def spy_counts(self) -> list[tuple]:
+        """Each eos-spy-network marker shown here with the number of characters carrying it - the dashboard widget."""
+        return [
+            (marker, sum(any(own.kind == marker.kind for own in character.spy) for character in self.characters))
+            for marker in self.spy_markers
+        ]
+
+    @property
+    def gm_character_count(self) -> int:
+        """The characters counted here with a GM transaction, on a page that may show them."""
+        return sum(character.gm for character in self.characters) if self.gm_shown else 0
+
+    @property
     def has_gm(self) -> bool:
         """A GM transaction in the whole account, on a page that may show it - the card is the account's, the user's
         choice, not only of the characters counted here."""
@@ -214,7 +238,7 @@ class Account:
 
     @property
     def has_markers(self) -> bool:
-        """Spy markers or GM transactions: shown on a card, never a problem."""
+        """Spy markers or GM transactions: shown on a card; a problem only as Capital in contract."""
         return bool(self.spy_markers) or self.has_gm
 
     @property

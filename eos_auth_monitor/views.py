@@ -82,13 +82,13 @@ def _corporation_nav(user, corporation_id) -> str:
     return NAV_CORPORATION if corporation_id == own_corporation_id(user) else NAV_ALLIANCE
 
 
-def _report(request=None) -> Report | None:
+def _report(request=None, notify: bool = True) -> Report | None:
     """The stored snapshot; with ``request``, eos-spy-network's markers and eos-tax's GM transactions added
     where its viewer may see them.
 
     Those two are read from the other apps on every page view: an exception
-    there leaves their part out of this page, with a log entry and a notice,
-    instead of failing it.
+    there leaves their part out of this page, with a log entry and - unless
+    ``notify`` is off, as on the dashboard - a notice, instead of failing it.
     """
     snapshot = snapshots.current()
     if not snapshot:
@@ -106,7 +106,8 @@ def _report(request=None) -> Report | None:
             report.add_spy_markers(spy_network.character_markers(corporation_id), spy_network.kinds(), corporation_id)
     except Exception:
         logger.exception("eos-spy-network failed; its markers are left out of this page")
-        messages.warning(request, _("eos-spy-network could not be read: its markers are missing on this page."))
+        if notify:
+            messages.warning(request, _("eos-spy-network could not be read: its markers are missing on this page."))
     try:
         if gm_transactions.can_view(user):
             report.add_gm_transactions(gm_transactions.character_ids())
@@ -114,7 +115,8 @@ def _report(request=None) -> Report | None:
             report.add_gm_transactions(gm_transactions.character_ids(corporation_id), corporation_id)
     except Exception:
         logger.exception("eos-tax failed; its GM transactions are left out of this page")
-        messages.warning(request, _("eos-tax could not be read: its GM transactions are missing on this page."))
+        if notify:
+            messages.warning(request, _("eos-tax could not be read: its GM transactions are missing on this page."))
     return report
 
 
@@ -540,7 +542,7 @@ def dashboard_own(request):
     """The viewer's own account in short: which checks fail, which services are linked."""
     if not request.user.has_perm(VIEW_OWN):
         return ""
-    report = _report()
+    report = _report(request, notify=False)
     _corporation, account = report.account(request.user.pk) if report else (None, None)
     if account is None:
         return ""
@@ -552,7 +554,7 @@ def dashboard_corporation(request):
     if not request.user.has_perm(BASIC_ACCESS):
         return ""
     corporation_id = own_corporation_id(request.user)
-    report = _report()
+    report = _report(request, notify=False)
     corporation = report.corporation(corporation_id) if report and corporation_id else None
     if corporation is None:
         return ""

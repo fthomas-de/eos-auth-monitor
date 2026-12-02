@@ -628,11 +628,13 @@ class TestTileRows(MonitorTestCase):
 
 MEMBERSHIP = SpyMarker("membership", "Hostile membership", "In a hostile Corporation.")
 WALLET = SpyMarker("wallet", "ISK with hostiles", "Wallet entries with hostiles.")
-SPY_KINDS = ("membership", "corp_changes", "wallet")
+CAPITAL = SpyMarker("capital_contracts", "Capital in contract", "A capital ship in a contract.")
+SPY_KINDS = ("membership", "corp_changes", "wallet", "capital_contracts")
 
 
 class TestSpyMarkers(MonitorTestCase):
-    """eos-spy-network's markers per character: shown where the character counts, never a problem."""
+    """eos-spy-network's markers per character: shown where the character counts; a problem only as Capital in
+    contract."""
 
     def found(self, markers=None, corporation_id=None):
         found = report(
@@ -705,6 +707,22 @@ class TestSpyMarkers(MonitorTestCase):
 
         self.assertEqual(len(marked.problem_accounts), len(plain.problem_accounts))
         self.assertEqual([todo.check.key for todo in marked.todos], [todo.check.key for todo in plain.todos])
+
+    def test_should_count_capital_in_contract_as_a_problem(self):
+        found = self.found({1102: [CAPITAL], 2201: [CAPITAL]})
+        _corporation, account = found.account(11)
+
+        self.assertEqual([character.id for character in account.problem_characters], [1101, 1102])
+        self.assertEqual(account.problem_count, 2)
+        # 2002's account had nothing open: the marker alone makes it a problem account
+        self.assertEqual([account.user_id for account in found.corporation(2002).problem_accounts], [22])
+        self.assertTrue(found.corporation(2002).has_problems)
+
+    def test_should_count_capital_in_contract_only_where_the_viewer_sees_it(self):
+        # the spy CEO of 2001: 2002's marker is not theirs to see
+        found = self.found({2201: [CAPITAL]}, corporation_id=2001)
+
+        self.assertEqual(found.corporation(2002).problem_accounts, [])
 
     def test_should_list_a_marked_character_on_the_account_page(self):
         _corporation, account = self.found({1102: [WALLET]}).account(11)

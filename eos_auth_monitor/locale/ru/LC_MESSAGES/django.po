@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: eos-auth-monitor\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-26 21:34+0000\n"
-"PO-Revision-Date: 2026-11-26 21:34+0000\n"
+"POT-Creation-Date: 2026-12-02 08:56+0000\n"
+"PO-Revision-Date: 2026-12-02 08:56+0000\n"
 "Last-Translator: eos-auth-monitor\n"
 "Language-Team: ru\n"
 "Language: ru\n"
@@ -495,16 +495,16 @@ msgstr ""
 msgid "Smart Filter: Auth Monitor character problems"
 msgstr "Smart Filter: проблемы Character в Auth Monitor"
 
-#: report.py:21
+#: report.py:22
 msgid "Corporation Audit"
 msgstr "Аудит Corporation"
 
-#: report.py:22
+#: report.py:23
 msgctxt "eos-auth-monitor"
 msgid "Structures"
 msgstr "Структуры"
 
-#: report.py:29
+#: report.py:30
 msgid ""
 "Corporations whose corptools Corporation Audit exists, has a token and "
 "updates in time."
@@ -512,7 +512,7 @@ msgstr ""
 "Corporation, у которых аудит Corporation в corptools существует, имеет токен"
 " и обновляется вовремя."
 
-#: report.py:32
+#: report.py:33
 msgid ""
 "Corporations set up as an active owner in aa-structures, with a character "
 "left and a sync that is up to date."
@@ -520,7 +520,7 @@ msgstr ""
 "Corporation, настроенные в aa-structures как активный владелец, с оставшимся"
 " Character и актуальной синхронизацией."
 
-#: report.py:37
+#: report.py:38
 msgid ""
 "Members of this Corporation whose character belongs to an account in Auth. "
 "Click for the list."
@@ -528,16 +528,16 @@ msgstr ""
 "Участники этой Corporation, чей Character принадлежит аккаунту в Auth. "
 "Нажмите для списка."
 
-#: report.py:39
+#: report.py:40
 msgid "The checks of this app that fail for the Corporation, or \"No problems\"."
 msgstr ""
 "Проверки этого приложения, не пройденные Corporation, или \"Проблем нет\"."
 
-#: report.py:40
+#: report.py:41
 msgid "Share of mains that linked this service to their account in Auth."
 msgstr "Доля Main, привязавших этот сервис к своему аккаунту в Auth."
 
-#: report.py:42
+#: report.py:43
 msgid ""
 "Active in Mumble: of the days the mains played EVE, the share they were in "
 "Mumble too; the period is set in the settings."
@@ -545,35 +545,35 @@ msgstr ""
 "Активен в Mumble: из дней, когда Main играли в EVE, доля дней, когда они "
 "были и в Mumble; период задаётся в настройках."
 
-#: report.py:48
+#: report.py:49
 msgid "Reading accounts"
 msgstr "Чтение аккаунтов"
 
-#: report.py:49
+#: report.py:50
 msgid "Checking characters"
 msgstr "Проверка Character"
 
-#: report.py:50
+#: report.py:51
 msgid "Checking Corporations"
 msgstr "Проверка Corporation"
 
-#: report.py:51
+#: report.py:52
 msgid "Reading member lists"
 msgstr "Чтение списков участников"
 
-#: report.py:52
+#: report.py:53
 msgid "Reading services"
 msgstr "Чтение сервисов"
 
-#: report.py:53
+#: report.py:54
 msgid "Saving"
 msgstr "Сохранение"
 
-#: report.py:60
+#: report.py:61
 msgid "never updated"
 msgstr "ни разу не обновлялось"
 
-#: report.py:74
+#: report.py:75
 #, python-format
 msgid "and %(count)d more"
 msgid_plural "and %(count)d more"
@@ -581,7 +581,7 @@ msgstr[0] "и ещё %(count)d"
 msgstr[1] "и ещё %(count)d"
 msgstr[2] "и ещё %(count)d"
 
-#: report.py:335 templates/eos_auth_monitor/corporation.html:187
+#: report.py:359 templates/eos_auth_monitor/corporation.html:187
 msgid ""
 "The member list of this Corporation could not be read: no member has a token"
 " with the membership scope."
@@ -589,43 +589,45 @@ msgstr ""
 "Не удалось прочитать список участников этой Corporation: ни у одного "
 "участника нет токена со скоупом членства."
 
-#: report.py:338 templates/eos_auth_monitor/corporation_service.html:20
+#: report.py:362 templates/eos_auth_monitor/corporation_service.html:20
 #: templates/eos_auth_monitor/service.html:22
 msgid "Active in Mumble"
 msgstr "Активен в Mumble"
 
-#: report.py:385
+#: report.py:409
 #, python-format
 msgid "%(check)s (warning)"
 msgstr "%(check)s (предупреждение)"
 
-#: report.py:677 templates/eos_auth_monitor/corporation.html:67
+#: report.py:701 templates/eos_auth_monitor/corporation.html:67
 #: templates/eos_auth_monitor/corporation.html:198
-#: templates/eos_auth_monitor/dashboard.corporation.html:33
+#: templates/eos_auth_monitor/dashboard.corporation.html:34
 msgid "Not registered in Auth"
 msgstr "Не зарегистрированы в Auth"
 
-#: report.py:684 templates/eos_auth_monitor/account.html:131
+#: report.py:708 templates/eos_auth_monitor/account.html:131
 #: templates/eos_auth_monitor/account.html:133
 #: templates/eos_auth_monitor/corporation.html:98
 #: templates/eos_auth_monitor/corporation.html:173
+#: templates/eos_auth_monitor/dashboard.corporation.html:47
+#: templates/eos_auth_monitor/dashboard.own.html:47
 #: templates/eos_auth_monitor/partials/gm-tile.html:7
 #: templates/eos_auth_monitor/partials/gm-tile.html:9
 #: templates/eos_auth_monitor/partials/main-card.html:48
 msgid "GM transactions"
 msgstr "GM-транзакции"
 
-#: report.py:730 report.py:742 views.py:364
+#: report.py:754 report.py:766 views.py:366
 msgid "Registered in Auth"
 msgstr "Зарегистрированы в Auth"
 
-#: report.py:754 templates/eos_auth_monitor/character_audit.html:8
-#: templates/eos_auth_monitor/character_audit.html:20 views.py:376
-#: views.py:413
+#: report.py:778 templates/eos_auth_monitor/character_audit.html:8
+#: templates/eos_auth_monitor/character_audit.html:20 views.py:378
+#: views.py:415
 msgid "Character Audit"
 msgstr "Аудит Character"
 
-#: report.py:762
+#: report.py:786
 msgid ""
 "Characters here with a complete Character Audit. Members not registered in "
 "Auth count as missing."
@@ -633,11 +635,11 @@ msgstr ""
 "Character здесь с полным аудитом Character. Участники, не зарегистрированные"
 " в Auth, считаются отсутствующими."
 
-#: report.py:1162
+#: report.py:1186
 msgid "Members registered"
 msgstr "Участники зарегистрированы"
 
-#: report.py:1169
+#: report.py:1193
 msgid ""
 "Members of the Alliance's Corporations whose character belongs to an account"
 " in Auth. Only Corporations whose member list could be read count."
@@ -646,11 +648,11 @@ msgstr ""
 "Auth. Учитываются только Corporation, чей список участников удалось "
 "прочитать."
 
-#: report.py:1179
+#: report.py:1203
 msgid "Character Audit complete"
 msgstr "Аудит Character завершён"
 
-#: report.py:1186
+#: report.py:1210
 msgid ""
 "Characters with a complete corptools Character Audit: present, all scopes "
 "granted, up to date. Members not registered in Auth count as missing."
@@ -658,7 +660,7 @@ msgstr ""
 "Character с полным аудитом Character в corptools: есть, все scope выданы, "
 "актуален. Участники, не зарегистрированные в Auth, считаются отсутствующими."
 
-#: report.py:1196
+#: report.py:1220
 #, python-format
 msgid "%(app)s working"
 msgstr "%(app)s работает"
@@ -761,7 +763,7 @@ msgid "None of your characters has a problem."
 msgstr "Ни у одного из твоих Character нет проблем."
 
 #: templates/eos_auth_monitor/account.html:143
-#: templates/eos_auth_monitor/dashboard.own.html:39
+#: templates/eos_auth_monitor/dashboard.own.html:57
 msgid "No character of this account has a problem."
 msgstr "Ни у одного Character этого аккаунта нет проблем."
 
@@ -867,12 +869,12 @@ msgid "Mumble is not linked: without it, no day is noted."
 msgstr "Mumble не привязан: без привязки дни не записываются."
 
 #: templates/eos_auth_monitor/base.html:12
-#: templates/eos_auth_monitor/dashboard.own.html:8 views.py:310
+#: templates/eos_auth_monitor/dashboard.own.html:9 views.py:312
 msgid "My account"
 msgstr "Мой аккаунт"
 
 #: templates/eos_auth_monitor/base.html:18
-#: templates/eos_auth_monitor/dashboard.corporation.html:8
+#: templates/eos_auth_monitor/dashboard.corporation.html:9
 msgid "My Corporation"
 msgstr "Моя Corporation"
 
@@ -1010,7 +1012,8 @@ msgstr "%(part)s из %(total)s"
 msgid "registered"
 msgstr "зарегистрирован"
 
-#: templates/eos_auth_monitor/dashboard.corporation.html:28
+#: templates/eos_auth_monitor/dashboard.corporation.html:29
+#: templates/eos_auth_monitor/dashboard.corporation.html:48
 #: templates/eos_auth_monitor/index.html:99
 #: templates/eos_auth_monitor/index.html:150
 #: templates/eos_auth_monitor/partials/corporation-header.html:16
@@ -1018,7 +1021,8 @@ msgctxt "EVE jargon"
 msgid "Mains"
 msgstr "Main"
 
-#: templates/eos_auth_monitor/dashboard.corporation.html:34
+#: templates/eos_auth_monitor/dashboard.corporation.html:35
+#: templates/eos_auth_monitor/dashboard.corporation.html:42
 #: templates/eos_auth_monitor/index.html:104
 #: templates/eos_auth_monitor/index.html:146
 #: templates/eos_auth_monitor/partials/corporation-header.html:19
@@ -1026,17 +1030,19 @@ msgctxt "EVE jargon"
 msgid "Characters"
 msgstr "Character"
 
-#: templates/eos_auth_monitor/dashboard.corporation.html:41
+#: templates/eos_auth_monitor/dashboard.corporation.html:55
 msgid "Nothing to do."
 msgstr "Делать ничего не нужно."
 
-#: templates/eos_auth_monitor/dashboard.corporation.html:47
-#: templates/eos_auth_monitor/dashboard.own.html:45
+#: templates/eos_auth_monitor/dashboard.corporation.html:61
+#: templates/eos_auth_monitor/dashboard.own.html:63
 msgid "View details"
 msgstr "Подробнее"
 
-#: templates/eos_auth_monitor/dashboard.own.html:23
-#: templates/eos_auth_monitor/dashboard.own.html:31
+#: templates/eos_auth_monitor/dashboard.own.html:24
+#: templates/eos_auth_monitor/dashboard.own.html:32
+#: templates/eos_auth_monitor/dashboard.own.html:41
+#: templates/eos_auth_monitor/dashboard.own.html:49
 #: templates/eos_auth_monitor/partials/main-card.html:28
 #, python-format
 msgctxt "EVE jargon"
@@ -1423,7 +1429,7 @@ msgstr[2] ""
 "Не удалось прочитать списки участников %(counter)s Corporation, поэтому их "
 "неизвестные Character здесь отсутствуют."
 
-#: templates/eos_auth_monitor/unknown_characters.html:14 views.py:454
+#: templates/eos_auth_monitor/unknown_characters.html:14 views.py:456
 msgid "Unknown characters"
 msgstr "Неизвестные Character"
 
@@ -1456,38 +1462,38 @@ msgstr "Сведения о Corporation"
 msgid "Main details"
 msgstr "Сведения о Main"
 
-#: views.py:109
+#: views.py:110
 msgid ""
 "eos-spy-network could not be read: its markers are missing on this page."
 msgstr ""
 "Не удалось прочитать eos-spy-network: его маркеры на этой странице "
 "отсутствуют."
 
-#: views.py:117
+#: views.py:119
 msgid ""
 "eos-tax could not be read: its GM transactions are missing on this page."
 msgstr ""
 "Не удалось прочитать eos-tax: его GM-транзакции на этой странице "
 "отсутствуют."
 
-#: views.py:204
+#: views.py:206
 msgctxt "eos-auth-monitor"
 msgid "Name"
 msgstr "Имя"
 
-#: views.py:209
+#: views.py:211
 msgid "Problem"
 msgstr "Проблема"
 
-#: views.py:470
+#: views.py:472
 msgid "Settings saved."
 msgstr "Настройки сохранены."
 
-#: views.py:472
+#: views.py:474
 msgid "Settings saved. The overview is being rebuilt."
 msgstr "Настройки сохранены. Обзор пересобирается."
 
-#: views.py:476
+#: views.py:478
 msgid ""
 "Settings saved, but the task queue is not reachable: the overview is rebuilt"
 " once it is back."
@@ -1495,10 +1501,10 @@ msgstr ""
 "Настройки сохранены, но очередь задач недоступна: обзор будет пересобран, "
 "когда она снова заработает."
 
-#: views.py:500
+#: views.py:502
 msgid "The overview is being rebuilt."
 msgstr "Обзор пересобирается."
 
-#: views.py:502
+#: views.py:504
 msgid "The rebuild could not be started: the task queue is not reachable."
 msgstr "Не удалось запустить пересборку: очередь задач недоступна."

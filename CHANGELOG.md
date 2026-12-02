@@ -7,6 +7,23 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.1.2] - 2026-12-02
+
+### Added
+
+- **The dashboard widgets show eos-spy-network's markers and eos-tax's GM
+  transactions**: *My account* with the number of characters, *My
+  Corporation* as its to-do list counts them, both with a red border. Only for
+  viewers with those apps' permissions; a failure there leaves the lines out
+  without a notice on the dashboard.
+
+### Changed
+
+- **Capital in contract counts as a problem.** eos-spy-network's marker stays
+  a spy tag, but for viewers who see it the character counts as a problem
+  character: its account becomes a problem account, with the counts, order
+  and colours that go with it.
+
 ## [0.1.1] - 2026-11-28
 
 ### Changed

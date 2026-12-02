@@ -187,6 +187,10 @@ section.
   Corporation* (no "Auth Monitor" in front), for `view_own` and `basic_access`
   - no new permissions, they follow the pages they link to. Green border
   without anything to do, yellow with warnings only, red otherwise.
+- Both widgets show eos-spy-network's markers and eos-tax's GM transactions
+  as lines (*My account* counts characters, *My Corporation* as its to-do
+  list), for the viewers the pages show them to; they turn the border red, as
+  on a main's card. A failure there is logged only, no notice on the dashboard.
 
 ## CharLink
 
@@ -225,8 +229,11 @@ section.
   severity; not set apart from the problem cards, asked and kept), the
   markers on the account page. Counted as characters with markers, each in
   its own Corporation.
-- Display only: no problem count, sorting, dashboard or smart filter; never on
-  *My account*.
+- Display only: no problem count, sorting or smart filter; never on the *My
+  account* page (its dashboard widget shows them, see above).
+- Except *Capital in contract*: it stays a cyan spy tag, but counts as a
+  problem everywhere the viewer sees it - problem character and account,
+  counts, order, colours. Not in the smart filter, which has no viewer.
 - Read from its API on every page view, nothing in the snapshot. An exception
   there leaves the markers out of that page, logged with its traceback and
   with a notice to the viewer (2026-11-26); likewise for eos-tax.

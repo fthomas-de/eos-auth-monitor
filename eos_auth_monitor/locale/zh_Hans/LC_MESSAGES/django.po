@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: eos-auth-monitor\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-26 21:34+0000\n"
-"PO-Revision-Date: 2026-11-26 21:34+0000\n"
+"POT-Creation-Date: 2026-12-02 08:56+0000\n"
+"PO-Revision-Date: 2026-12-02 08:56+0000\n"
 "Last-Translator: eos-auth-monitor\n"
 "Language-Team: zh_Hans\n"
 "Language: zh_Hans\n"
@@ -440,134 +440,136 @@ msgstr "放行其 Character 有问题的账号，而不是没有问题的账号�
 msgid "Smart Filter: Auth Monitor character problems"
 msgstr "Smart Filter：Auth Monitor Character 问题"
 
-#: report.py:21
+#: report.py:22
 msgid "Corporation Audit"
 msgstr "Corporation 审计"
 
-#: report.py:22
+#: report.py:23
 msgctxt "eos-auth-monitor"
 msgid "Structures"
 msgstr "建筑"
 
-#: report.py:29
+#: report.py:30
 msgid ""
 "Corporations whose corptools Corporation Audit exists, has a token and "
 "updates in time."
 msgstr "corptools Corporation 审计存在、有令牌且按时更新的 Corporation。"
 
-#: report.py:32
+#: report.py:33
 msgid ""
 "Corporations set up as an active owner in aa-structures, with a character "
 "left and a sync that is up to date."
 msgstr "在 aa-structures 中设为活跃所有者、仍有 Character 且同步为最新的 Corporation。"
 
-#: report.py:37
+#: report.py:38
 msgid ""
 "Members of this Corporation whose character belongs to an account in Auth. "
 "Click for the list."
 msgstr "其 Character 属于 Auth 中某个账号的本 Corporation 成员。点击查看列表。"
 
-#: report.py:39
+#: report.py:40
 msgid "The checks of this app that fail for the Corporation, or \"No problems\"."
 msgstr "此应用对该 Corporation 未通过的检查，或\"没有问题\"。"
 
-#: report.py:40
+#: report.py:41
 msgid "Share of mains that linked this service to their account in Auth."
 msgstr "已在 Auth 中将此服务关联到其账号的 Main 所占比例。"
 
-#: report.py:42
+#: report.py:43
 msgid ""
 "Active in Mumble: of the days the mains played EVE, the share they were in "
 "Mumble too; the period is set in the settings."
 msgstr "Mumble 活跃度：在 Main 玩 EVE 的天数中，同时在 Mumble 的天数所占比例；时间段在设置中设定。"
 
-#: report.py:48
+#: report.py:49
 msgid "Reading accounts"
 msgstr "正在读取账号"
 
-#: report.py:49
+#: report.py:50
 msgid "Checking characters"
 msgstr "正在检查 Character"
 
-#: report.py:50
+#: report.py:51
 msgid "Checking Corporations"
 msgstr "正在检查 Corporation"
 
-#: report.py:51
+#: report.py:52
 msgid "Reading member lists"
 msgstr "正在读取成员列表"
 
-#: report.py:52
+#: report.py:53
 msgid "Reading services"
 msgstr "正在读取服务"
 
-#: report.py:53
+#: report.py:54
 msgid "Saving"
 msgstr "正在保存"
 
-#: report.py:60
+#: report.py:61
 msgid "never updated"
 msgstr "从未更新"
 
-#: report.py:74
+#: report.py:75
 #, python-format
 msgid "and %(count)d more"
 msgid_plural "and %(count)d more"
 msgstr[0] "等另外 %(count)d 个"
 
-#: report.py:335 templates/eos_auth_monitor/corporation.html:187
+#: report.py:359 templates/eos_auth_monitor/corporation.html:187
 msgid ""
 "The member list of this Corporation could not be read: no member has a token"
 " with the membership scope."
 msgstr "无法读取此 Corporation 的成员列表：没有任何成员拥有带成员资格 Scope 的令牌。"
 
-#: report.py:338 templates/eos_auth_monitor/corporation_service.html:20
+#: report.py:362 templates/eos_auth_monitor/corporation_service.html:20
 #: templates/eos_auth_monitor/service.html:22
 msgid "Active in Mumble"
 msgstr "Mumble 活跃度"
 
-#: report.py:385
+#: report.py:409
 #, python-format
 msgid "%(check)s (warning)"
 msgstr "%(check)s（警告）"
 
-#: report.py:677 templates/eos_auth_monitor/corporation.html:67
+#: report.py:701 templates/eos_auth_monitor/corporation.html:67
 #: templates/eos_auth_monitor/corporation.html:198
-#: templates/eos_auth_monitor/dashboard.corporation.html:33
+#: templates/eos_auth_monitor/dashboard.corporation.html:34
 msgid "Not registered in Auth"
 msgstr "未在 Auth 注册"
 
-#: report.py:684 templates/eos_auth_monitor/account.html:131
+#: report.py:708 templates/eos_auth_monitor/account.html:131
 #: templates/eos_auth_monitor/account.html:133
 #: templates/eos_auth_monitor/corporation.html:98
 #: templates/eos_auth_monitor/corporation.html:173
+#: templates/eos_auth_monitor/dashboard.corporation.html:47
+#: templates/eos_auth_monitor/dashboard.own.html:47
 #: templates/eos_auth_monitor/partials/gm-tile.html:7
 #: templates/eos_auth_monitor/partials/gm-tile.html:9
 #: templates/eos_auth_monitor/partials/main-card.html:48
 msgid "GM transactions"
 msgstr "GM 交易"
 
-#: report.py:730 report.py:742 views.py:364
+#: report.py:754 report.py:766 views.py:366
 msgid "Registered in Auth"
 msgstr "已在 Auth 注册"
 
-#: report.py:754 templates/eos_auth_monitor/character_audit.html:8
-#: templates/eos_auth_monitor/character_audit.html:20 views.py:376
-#: views.py:413
+#: report.py:778 templates/eos_auth_monitor/character_audit.html:8
+#: templates/eos_auth_monitor/character_audit.html:20 views.py:378
+#: views.py:415
 msgid "Character Audit"
 msgstr "Character 审计"
 
-#: report.py:762
+#: report.py:786
 msgid ""
 "Characters here with a complete Character Audit. Members not registered in "
 "Auth count as missing."
 msgstr "此处拥有完整 Character 审计的 Character。未在 Auth 注册的成员计为缺失。"
 
-#: report.py:1162
+#: report.py:1186
 msgid "Members registered"
 msgstr "已注册成员"
 
-#: report.py:1169
+#: report.py:1193
 msgid ""
 "Members of the Alliance's Corporations whose character belongs to an account"
 " in Auth. Only Corporations whose member list could be read count."
@@ -575,11 +577,11 @@ msgstr ""
 "Alliance 各 Corporation 中其 Character 属于 Auth 中某个账号的成员。只计入成员列表可读取的 "
 "Corporation。"
 
-#: report.py:1179
+#: report.py:1203
 msgid "Character Audit complete"
 msgstr "Character 审计完整"
 
-#: report.py:1186
+#: report.py:1210
 msgid ""
 "Characters with a complete corptools Character Audit: present, all scopes "
 "granted, up to date. Members not registered in Auth count as missing."
@@ -587,7 +589,7 @@ msgstr ""
 "拥有完整 corptools Character 审计的 Character：已存在、已授予所有 scope、为最新。未在 Auth "
 "注册的成员计为缺失。"
 
-#: report.py:1196
+#: report.py:1220
 #, python-format
 msgid "%(app)s working"
 msgstr "%(app)s 正常运行"
@@ -685,7 +687,7 @@ msgid "None of your characters has a problem."
 msgstr "你的 Character 都没有问题。"
 
 #: templates/eos_auth_monitor/account.html:143
-#: templates/eos_auth_monitor/dashboard.own.html:39
+#: templates/eos_auth_monitor/dashboard.own.html:57
 msgid "No character of this account has a problem."
 msgstr "此账号的所有 Character 都没有问题。"
 
@@ -775,12 +777,12 @@ msgid "Mumble is not linked: without it, no day is noted."
 msgstr "未关联 Mumble：不关联就不会记录任何一天。"
 
 #: templates/eos_auth_monitor/base.html:12
-#: templates/eos_auth_monitor/dashboard.own.html:8 views.py:310
+#: templates/eos_auth_monitor/dashboard.own.html:9 views.py:312
 msgid "My account"
 msgstr "我的账号"
 
 #: templates/eos_auth_monitor/base.html:18
-#: templates/eos_auth_monitor/dashboard.corporation.html:8
+#: templates/eos_auth_monitor/dashboard.corporation.html:9
 msgid "My Corporation"
 msgstr "我的 Corporation"
 
@@ -906,7 +908,8 @@ msgstr "%(part)s / %(total)s"
 msgid "registered"
 msgstr "已注册"
 
-#: templates/eos_auth_monitor/dashboard.corporation.html:28
+#: templates/eos_auth_monitor/dashboard.corporation.html:29
+#: templates/eos_auth_monitor/dashboard.corporation.html:48
 #: templates/eos_auth_monitor/index.html:99
 #: templates/eos_auth_monitor/index.html:150
 #: templates/eos_auth_monitor/partials/corporation-header.html:16
@@ -914,7 +917,8 @@ msgctxt "EVE jargon"
 msgid "Mains"
 msgstr "Main"
 
-#: templates/eos_auth_monitor/dashboard.corporation.html:34
+#: templates/eos_auth_monitor/dashboard.corporation.html:35
+#: templates/eos_auth_monitor/dashboard.corporation.html:42
 #: templates/eos_auth_monitor/index.html:104
 #: templates/eos_auth_monitor/index.html:146
 #: templates/eos_auth_monitor/partials/corporation-header.html:19
@@ -922,17 +926,19 @@ msgctxt "EVE jargon"
 msgid "Characters"
 msgstr "Character"
 
-#: templates/eos_auth_monitor/dashboard.corporation.html:41
+#: templates/eos_auth_monitor/dashboard.corporation.html:55
 msgid "Nothing to do."
 msgstr "无需处理。"
 
-#: templates/eos_auth_monitor/dashboard.corporation.html:47
-#: templates/eos_auth_monitor/dashboard.own.html:45
+#: templates/eos_auth_monitor/dashboard.corporation.html:61
+#: templates/eos_auth_monitor/dashboard.own.html:63
 msgid "View details"
 msgstr "查看详情"
 
-#: templates/eos_auth_monitor/dashboard.own.html:23
-#: templates/eos_auth_monitor/dashboard.own.html:31
+#: templates/eos_auth_monitor/dashboard.own.html:24
+#: templates/eos_auth_monitor/dashboard.own.html:32
+#: templates/eos_auth_monitor/dashboard.own.html:41
+#: templates/eos_auth_monitor/dashboard.own.html:49
 #: templates/eos_auth_monitor/partials/main-card.html:28
 #, python-format
 msgctxt "EVE jargon"
@@ -1278,7 +1284,7 @@ msgid_plural ""
 "unknown characters are missing here."
 msgstr[0] "无法读取 %(counter)s 个 Corporation 的成员列表，因此这里缺少其中的未知 Character。"
 
-#: templates/eos_auth_monitor/unknown_characters.html:14 views.py:454
+#: templates/eos_auth_monitor/unknown_characters.html:14 views.py:456
 msgid "Unknown characters"
 msgstr "未知 Character"
 
@@ -1309,43 +1315,43 @@ msgstr "Corporation 详情"
 msgid "Main details"
 msgstr "Main 详情"
 
-#: views.py:109
+#: views.py:110
 msgid ""
 "eos-spy-network could not be read: its markers are missing on this page."
 msgstr "无法读取 eos-spy-network：本页缺少其标记。"
 
-#: views.py:117
+#: views.py:119
 msgid ""
 "eos-tax could not be read: its GM transactions are missing on this page."
 msgstr "无法读取 eos-tax：本页缺少其 GM 交易。"
 
-#: views.py:204
+#: views.py:206
 msgctxt "eos-auth-monitor"
 msgid "Name"
 msgstr "名称"
 
-#: views.py:209
+#: views.py:211
 msgid "Problem"
 msgstr "问题"
 
-#: views.py:470
+#: views.py:472
 msgid "Settings saved."
 msgstr "设置已保存。"
 
-#: views.py:472
+#: views.py:474
 msgid "Settings saved. The overview is being rebuilt."
 msgstr "设置已保存。概览正在重建。"
 
-#: views.py:476
+#: views.py:478
 msgid ""
 "Settings saved, but the task queue is not reachable: the overview is rebuilt"
 " once it is back."
 msgstr "设置已保存，但任务队列无法访问：待其恢复后将重建概览。"
 
-#: views.py:500
+#: views.py:502
 msgid "The overview is being rebuilt."
 msgstr "概览正在重建。"
 
-#: views.py:502
+#: views.py:504
 msgid "The rebuild could not be started: the task queue is not reachable."
 msgstr "无法启动重建：任务队列无法访问。"

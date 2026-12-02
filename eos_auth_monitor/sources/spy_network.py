@@ -3,8 +3,9 @@
 Read on every page view through the app's own ``eos_spy_network.api``, not
 copied into this app's snapshot: the findings stay as fresh as eos-spy-network
 keeps them, and nothing of them is stored where a viewer without its
-permissions could reach it. The pages only show them - they are no problems
-here and change no count, order or colour of the checks.
+permissions could reach it. The pages show them; only *Capital in contract*
+counts as a problem (``report.Account.has_capital_contract``), for the viewers
+who see it.
 """
 
 from dataclasses import dataclass
@@ -18,6 +19,8 @@ APP = "eos_spy_network"
 PERMISSIONS = ("eos_spy_network.view_suspects",)
 # eos-spy-network's CEO role: suspects and evidence of the main's own Corporation
 CEO_PERMISSION = "eos_spy_network.view_own_corporation"
+# eos-spy-network's marker kind *Capital in contract* (eos_spy_network.markers.CAPITAL_CONTRACTS)
+CAPITAL_CONTRACTS = "capital_contracts"
 
 
 @dataclass(frozen=True)
