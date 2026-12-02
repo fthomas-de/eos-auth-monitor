@@ -115,7 +115,7 @@
                                         {# eos-spy-network's markers, for its viewers only; it ranks them by the main's Corporation #}
                                         {% for marker in character.spy %}
                                             <div class="mb-2 eos-auth-monitor-spy-marker">
-                                                <span class="badge text-bg-info text-wrap"><i class="fas fa-user-secret"></i> {{ marker.label }}</span>
+                                                {% include "eos_auth_monitor/partials/spy-badge.html" %}
                                                 <span class="small text-body-secondary">{{ marker.description }}</span>
                                                 {% if forloop.last %}
                                                     {% url 'eos_spy_network:corporation' account.corporation_id as spy_link %}
@@ -128,7 +128,7 @@
                                         {% if character.gm %}
                                             {# eos-tax's GM transactions, for its viewers only #}
                                             <div class="mb-2 eos-auth-monitor-gm-marker">
-                                                <span class="badge text-wrap text-white" style="background-color: var(--bs-pink)"><i class="fas fa-sack-dollar"></i> {% translate "GM transactions" %}</span>
+                                                {% include "eos_auth_monitor/partials/gm-badge.html" %}
                                                 <span class="small text-body-secondary">{% translate "A GM moved ISK for this character." %}</span>
                                                 <div class="small"><a href="{% url 'eos_tax:gm_transactions' %}?search=%22{{ account.main_name|urlencode }}%22" class="text-nowrap">{% translate "GM transactions" %} <i class="fas fa-arrow-up-right-from-square fa-xs"></i></a></div>
                                             </div>

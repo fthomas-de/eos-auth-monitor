@@ -132,6 +132,11 @@ class Character:
     # a Director of its own Corporation, any of the Alliance's; the crown on the account pages
     is_director: bool = False
 
+    @property
+    def capital_contract(self) -> bool:
+        """eos-spy-network's *Capital in contract*: a problem where the account may show it (Account.spy_shown)."""
+        return any(marker.kind == CAPITAL_CONTRACTS for marker in self.spy)
+
 
 @dataclass
 class Director:
@@ -176,15 +181,16 @@ class Account:
     # off on the copy of a Corporation that may not show the viewer's eos-spy-network / eos-tax findings (CEO roles)
     spy_shown: bool = True
     gm_shown: bool = True
-    # a GM transaction anywhere in the whole account, alts elsewhere included (Report.add_gm_transactions)
-    account_gm: bool = False
+    # the characters with a GM transaction anywhere in the whole account, alts elsewhere included, by name
+    # (Report.add_gm_transactions): the card marks the account, the counts count these
+    gm_character_names: list[str] = field(default_factory=list)
     # other Corporations of the Alliance where the account's alts count; own mains only, display only
     alt_corporations: list[str] = field(default_factory=list)
 
     def has_capital_contract(self, character: Character) -> bool:
         """eos-spy-network's *Capital in contract* counts as a problem (the user's choice of 2026-12-01), where the
         viewer may see it; it still shows as a spy tag, not as a check."""
-        return self.spy_shown and any(marker.kind == CAPITAL_CONTRACTS for marker in character.spy)
+        return self.spy_shown and character.capital_contract
 
     @property
     def problem_characters(self) -> list[Character]:
@@ -226,15 +232,14 @@ class Account:
         ]
 
     @property
-    def gm_character_count(self) -> int:
-        """The characters counted here with a GM transaction, on a page that may show them."""
-        return sum(character.gm for character in self.characters) if self.gm_shown else 0
+    def gm_names(self) -> list[str]:
+        """The account's characters with a GM transaction, alts elsewhere included, on a page that may show them -
+        the card is the account's (the user's choice), counted by characters (2026-12-02)."""
+        return self.gm_character_names if self.gm_shown else []
 
     @property
     def has_gm(self) -> bool:
-        """A GM transaction in the whole account, on a page that may show it - the card is the account's, the user's
-        choice, not only of the characters counted here."""
-        return self.gm_shown and self.account_gm
+        return bool(self.gm_names)
 
     @property
     def has_markers(self) -> bool:
@@ -246,7 +251,8 @@ class Account:
         """The account page's table: the characters with problems, warnings, eos-spy-network markers or GM
         transactions.
 
-        Most problems first, then most warnings and markers; those only show, they rank no account.
+        Most problems first (Capital in contract one of them), then most warnings and markers; those only show,
+        they rank no account.
         """
         return sorted(
             (
@@ -255,7 +261,7 @@ class Account:
                 if character.problems or character.warnings or character.spy or character.gm
             ),
             key=lambda character: (
-                -len(character.problems),
+                -len(character.problems) - self.has_capital_contract(character),
                 -len(character.warnings),
                 -len(character.spy),
                 not character.gm,
@@ -488,11 +494,16 @@ class OtherMain:
     # its characters here as Characters, for a main the overview does not rate (outside the Alliance), built by
     # Report; eos-spy-network's markers and eos-tax's GM transactions set on them where the viewer may see them here
     alts: list[Character] = field(default_factory=list)
-    # a GM transaction of its alts here or of its main, where the viewer may see it here (Report.add_gm_transactions)
-    has_gm: bool = False
+    # its alts here and its main with a GM transaction, by name, where the viewer may see them here
+    # (Report.add_gm_transactions)
+    gm_names: list[str] = field(default_factory=list)
 
     # no account page: the overview does not rate this account (the to-do leaves its alts unlinked)
     unrated = True
+
+    @property
+    def has_gm(self) -> bool:
+        return bool(self.gm_names)
 
     @property
     def spy_alts(self) -> list[Character]:
@@ -543,8 +554,8 @@ class Corporation:
 
     @property
     def gm_accounts(self) -> list:
-        """The mains with a card here whose account has a GM transaction, by name - whom to look at; also what the
-        GM tile and column count. Accounts or OtherMains (outside the Alliance)."""
+        """The mains with a card here whose account has a GM transaction, by name. Accounts or OtherMains (outside
+        the Alliance)."""
         return sorted(
             [
                 *(account for account in self.evaluated_accounts if account.has_gm),
@@ -554,8 +565,18 @@ class Corporation:
         )
 
     @property
+    def gm_entries(self) -> list[tuple[str, object]]:
+        """(character name, its account) of every GM-marked character of those accounts, by name - the to-do, and
+        what the GM tile and column count. A character of an account with cards in two Corporations counts in
+        both, as the card marks the whole account."""
+        return sorted(
+            ((name, account) for account in self.gm_accounts for name in account.gm_names),
+            key=lambda entry: entry[0].lower(),
+        )
+
+    @property
     def gm_names(self) -> str:
-        return ", ".join(account.main_name for account in self.gm_accounts)
+        return ", ".join(name for name, _account in self.gm_entries)
 
     @property
     def spy_characters(self) -> list[Character]:
@@ -705,7 +726,7 @@ class Corporation:
             for todo in self.spy_todos
             for character in todo.characters
         ]
-        rows += [TodoRow(GM_GROUP, _("GM transactions"), account.main_name) for account in self.gm_accounts]
+        rows += [TodoRow(GM_GROUP, _("GM transactions"), name) for name, _account in self.gm_entries]
         return rows
 
     @property
@@ -1058,17 +1079,21 @@ class Report:
         for account in self._accounts.values():
             for character in account.characters:
                 character.gm = character.id in character_ids
+            account.gm_character_names = sorted(
+                (character.name for character in account.characters if character.gm), key=str.lower
+            )
         for corporation in self.corporations:
             shown = corporation.gm_shown = corporation_id in (None, corporation.id)
             # cards, to-do and CSV: another Corporation's findings stay off the CEO's view of this page
             for account in corporation.evaluated_accounts:
                 account.gm_shown = shown
-                account.account_gm = any(character.gm for character in self._accounts[account.user_id].characters)
+                account.gm_character_names = self._accounts[account.user_id].gm_character_names
             # a main outside the Alliance: its alts here and its main, all this app knows of the account
             for other in corporation.unrated_other_mains:
                 for character in other.alts:
                     character.gm = shown and character.id in character_ids
-                other.has_gm = shown and (other.main_id in character_ids or any(c.gm for c in other.alts))
+                main = [other.main_name] if shown and other.main_id in character_ids else []
+                other.gm_names = sorted(main + [c.name for c in other.alts if c.gm], key=str.lower)
         self.gm_shown = corporation_id is None
 
     def add_activity(self, rates: dict[int, tuple[int, int]]) -> None:
@@ -1088,9 +1113,9 @@ class Report:
 
     @property
     def gm_count(self) -> int:
-        """The cockpit tile: the sum of the Corporations' GM counts, as the spy tile sums its column - an account with
-        cards in two Corporations counts in both."""
-        return sum(len(corporation.gm_accounts) for corporation in self.corporations)
+        """The cockpit tile: the sum of the Corporations' GM counts, as the spy tile sums its column - a character of
+        an account with cards in two Corporations counts in both."""
+        return sum(len(corporation.gm_entries) for corporation in self.corporations)
 
     @property
     def spy_characters(self) -> list[Character]:

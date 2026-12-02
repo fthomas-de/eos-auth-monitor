@@ -20,7 +20,7 @@
                 <ul class="list-group list-group-flush mb-2">
                     {% for problem in corporation.problems %}
                         <li class="list-group-item d-flex align-items-center gap-2 px-0">
-                            <span class="badge text-bg-warning text-wrap" title="{{ problem.check.description }}">{{ problem.check.label }}</span>
+                            <span class="badge text-bg-danger text-wrap" title="{{ problem.check.description }}">{{ problem.check.label }}</span>
                         </li>
                     {% endfor %}
                     {% for todo in corporation.listed_todos %}
@@ -38,14 +38,14 @@
                     {# eos-spy-network's and eos-tax's findings, counted as on the Corporation page; for their viewers only #}
                     {% for todo in corporation.spy_todos %}
                         <li class="list-group-item d-flex align-items-center gap-2 px-0 eos-auth-monitor-spy-todo">
-                            <span class="badge text-bg-info text-wrap" title="{{ todo.marker.description }}"><i class="fas fa-user-secret"></i> {{ todo.marker.label }}</span>
+                            {% include "eos_auth_monitor/partials/spy-badge.html" with marker=todo.marker %}
                             <span class="small text-body-secondary ms-auto text-nowrap">{% translate "Characters" context "EVE jargon" %}: {{ todo.characters|length }}</span>
                         </li>
                     {% endfor %}
                     {% if corporation.gm_accounts %}
                         <li class="list-group-item d-flex align-items-center gap-2 px-0 eos-auth-monitor-gm-todo">
-                            <span class="badge text-wrap text-white" style="background-color: var(--bs-pink)"><i class="fas fa-sack-dollar"></i> {% translate "GM transactions" %}</span>
-                            <span class="small text-body-secondary ms-auto text-nowrap">{% translate "Mains" context "EVE jargon" %}: {{ corporation.gm_accounts|length }}</span>
+                            {% include "eos_auth_monitor/partials/gm-badge.html" %}
+                            <span class="small text-body-secondary ms-auto text-nowrap">{% translate "Characters" context "EVE jargon" %}: {{ corporation.gm_entries|length }}</span>
                         </li>
                     {% endif %}
                 </ul>

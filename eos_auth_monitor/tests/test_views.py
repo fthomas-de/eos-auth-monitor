@@ -235,7 +235,7 @@ class TestPages(ViewTestCase):
         response = self.get(self.leader, "corporation", 2001)
 
         self.assertContains(response, "Director token missing")
-        self.assertContains(response, 'badge text-bg-danger text-wrap">Director token missing')
+        self.assertRegex(response.content.decode(), r'badge text-bg-danger text-wrap" title="[^"]+">Director token missing')
 
     def test_should_show_a_tile_per_service_on_the_corporation_page(self):
         response = self.get(self.leader, "corporation", 2001)
@@ -2172,6 +2172,7 @@ def main_cards(content: str) -> dict[str, str]:
     return {re.search(r"Char \d+", part).group(): part for part in parts}
 
 
+CAPITAL = spy_network.SpyMarker("capital_contracts", "Capital in contract", "A capital ship in a contract.")
 SPY_MARKERS = {
     # the alt of 2001's account is in 2002: it counts there
     1102: [spy_network.SpyMarker("wallet", "ISK with hostiles", "Wallet entries with hostiles.")],
@@ -2278,7 +2279,7 @@ class TestSpyNetwork(ViewTestCase):
         todos = content[content.index("eos-auth-monitor-todos"):content.index("Mains of this Corporation")]
 
         self.assertEqual(todos.count("eos-auth-monitor-spy-todo"), 2)
-        self.assertEqual(todos.count('<span class="badge text-bg-info text-wrap"><i class="fas fa-user-secret"></i>'), 2)
+        self.assertEqual(todos.count("eos-auth-monitor-spy-tag"), 2)
         self.assertLess(todos.index("Hostile membership"), todos.index("ISK with hostiles"))
         self.assertIn('data-eos-auth-monitor-copy="Char 2201"', todos)
         self.assertIn('data-eos-auth-monitor-copy="Char 1102, Char 2201"', todos)
@@ -2324,7 +2325,7 @@ class TestSpyNetwork(ViewTestCase):
 
         # 2201 carries both markers, in eos-spy-network's order; 1102 brings its visiting main a card of its own
         self.assertEqual(
-            re.findall(r'eos-auth-monitor-spy-tag"><i class="fas fa-user-secret"></i> ([^<]+)<', cards["Char 2201"]),
+            re.findall(r'eos-auth-monitor-spy-tag" title="[^"]*"><i class="fas fa-user-secret"></i> ([^<]+)<', cards["Char 2201"]),
             ["Hostile membership", "ISK with hostiles"],
         )
         self.assertTrue(cards["Char 2201"].startswith('border-danger"'))
@@ -2367,8 +2368,29 @@ class TestSpyNetwork(ViewTestCase):
 
         # 1102 has no problem of its own: the markers bring it into the table
         self.assertIn("Char 1102", table)
-        self.assertIn('<span class="badge text-bg-info text-wrap"><i class="fas fa-user-secret"></i> ISK with hostiles', table)
+        self.assertIn('eos-auth-monitor-spy-tag" title="Wallet entries with hostiles."><i class="fas fa-user-secret"></i> ISK with hostiles', table)
         self.assertIn(f'href="{reverse("eos_spy_network:corporation", args=[2001])}"', table)
+
+    def account_row_of(self, name):
+        content = self.get(self.spy_leader, "account", 11).content.decode()
+        table = content[content.index("<tbody>"):content.index("</tbody>")]
+        return next(row for row in table.split("<tr>") if name in row)
+
+    def test_should_mark_capital_in_contract_with_the_problem_triangle(self):
+        # 1102 has no problem of its own; any other marker leaves it without the triangle
+        self.assertNotIn("eos-auth-monitor-problem", self.account_row_of("Char 1102"))
+
+        self.addCleanup(SPY_MARKERS.__setitem__, 1102, SPY_MARKERS[1102])
+        SPY_MARKERS[1102] = [CAPITAL]
+
+        self.assertIn('text-danger flex-shrink-0 eos-auth-monitor-problem"', self.account_row_of("Char 1102"))
+
+    def test_should_tag_the_character_audit_lists_for_its_viewers_only(self):
+        for page, args in (("corporation_character_audit", (2002,)), ("character_audit", ())):
+            with self.subTest(page):
+                content = self.get(self.spy_leader, page, *args).content.decode()
+                self.assertIn('eos-auth-monitor-spy-tag" title="Wallet entries with hostiles.">', content)
+                self.assertNotContains(self.get(self.leader, page, *args), "eos-auth-monitor-spy-")
 
     def test_should_never_show_the_markers_on_my_account(self):
         owner = make_user("owner", VIEW_OWN, "eos_spy_network.view_suspects")

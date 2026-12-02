@@ -118,8 +118,8 @@
                                     {% endwith %}
                                 {% endif %}
                                 {% if report.gm_shown %}
-                                    {% with gm_count=corporation.gm_accounts|length %}
-                                        <li class="d-flex justify-content-between gap-2 eos-auth-monitor-gm-row" title="{% translate 'Mains with GM transactions in eos-tax in the account' %}">
+                                    {% with gm_count=corporation.gm_entries|length %}
+                                        <li class="d-flex justify-content-between gap-2 eos-auth-monitor-gm-row" title="{% translate 'Characters with GM transactions in eos-tax' %}">
                                             <span><i class="fas fa-sack-dollar fa-fw"></i> GM</span>
                                             <span class="fw-semibold{% if not gm_count %} text-success{% endif %}"{% if gm_count %} style="color: var(--bs-pink)"{% endif %}>{{ gm_count }}</span>
                                         </li>
@@ -156,7 +156,7 @@
                                         <th title="{% translate 'Characters with markers in eos-spy-network' %}"><i class="fas fa-user-secret fa-fw"></i> {% translate "Spies" %}</th>
                                     {% endif %}
                                     {% if report.gm_shown %}
-                                        <th title="{% translate 'Mains with GM transactions in eos-tax in the account' %}"><i class="fas fa-sack-dollar fa-fw"></i> GM</th>
+                                        <th title="{% translate 'Characters with GM transactions in eos-tax' %}"><i class="fas fa-sack-dollar fa-fw"></i> GM</th>
                                     {% endif %}
                                 </tr>
                             </thead>
@@ -202,7 +202,7 @@
                                             {% endwith %}
                                         {% endif %}
                                         {% if report.gm_shown %}
-                                            {% with gm_count=corporation.gm_accounts|length %}
+                                            {% with gm_count=corporation.gm_entries|length %}
                                                 <td data-order="{{ gm_count }}" class="fw-semibold eos-auth-monitor-gm-count{% if not gm_count %} text-success{% endif %}"{% if gm_count %} style="color: var(--bs-pink)"{% endif %}>{{ gm_count }}</td>
                                             {% endwith %}
                                         {% endif %}

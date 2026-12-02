@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: eos-auth-monitor\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-02 08:56+0000\n"
-"PO-Revision-Date: 2026-12-02 08:56+0000\n"
+"POT-Creation-Date: 2026-12-02 18:38+0000\n"
+"PO-Revision-Date: 2026-12-02 18:38+0000\n"
 "Last-Translator: eos-auth-monitor\n"
 "Language-Team: de\n"
 "Language: de\n"
@@ -594,7 +594,7 @@ msgid_plural "and %(count)d more"
 msgstr[0] "und %(count)d weiterer"
 msgstr[1] "und %(count)d weitere"
 
-#: report.py:359 templates/eos_auth_monitor/corporation.html:187
+#: report.py:365 templates/eos_auth_monitor/corporation.html:187
 msgid ""
 "The member list of this Corporation could not be read: no member has a token"
 " with the membership scope."
@@ -602,45 +602,40 @@ msgstr ""
 "Die Mitgliederliste dieser Corporation konnte nicht gelesen werden: Kein "
 "Mitglied hat einen Token mit dem Membership-Scope."
 
-#: report.py:362 templates/eos_auth_monitor/corporation_service.html:20
+#: report.py:368 templates/eos_auth_monitor/corporation_service.html:20
 #: templates/eos_auth_monitor/service.html:22
 msgid "Active in Mumble"
 msgstr "Aktiv im Mumble"
 
-#: report.py:409
+#: report.py:415
 #, python-format
 msgid "%(check)s (warning)"
 msgstr "%(check)s (Warnung)"
 
-#: report.py:701 templates/eos_auth_monitor/corporation.html:67
+#: report.py:722 templates/eos_auth_monitor/corporation.html:67
 #: templates/eos_auth_monitor/corporation.html:198
 #: templates/eos_auth_monitor/dashboard.corporation.html:34
 msgid "Not registered in Auth"
 msgstr "Nicht in Auth registriert"
 
-#: report.py:708 templates/eos_auth_monitor/account.html:131
-#: templates/eos_auth_monitor/account.html:133
-#: templates/eos_auth_monitor/corporation.html:98
-#: templates/eos_auth_monitor/corporation.html:173
-#: templates/eos_auth_monitor/dashboard.corporation.html:47
-#: templates/eos_auth_monitor/dashboard.own.html:47
+#: report.py:729 templates/eos_auth_monitor/account.html:133
+#: templates/eos_auth_monitor/partials/gm-badge.html:3
 #: templates/eos_auth_monitor/partials/gm-tile.html:7
 #: templates/eos_auth_monitor/partials/gm-tile.html:9
-#: templates/eos_auth_monitor/partials/main-card.html:48
 msgid "GM transactions"
 msgstr "GM-Transaktionen"
 
-#: report.py:754 report.py:766 views.py:366
+#: report.py:775 report.py:787 views.py:366
 msgid "Registered in Auth"
 msgstr "In Auth registriert"
 
-#: report.py:778 templates/eos_auth_monitor/character_audit.html:8
+#: report.py:799 templates/eos_auth_monitor/character_audit.html:8
 #: templates/eos_auth_monitor/character_audit.html:20 views.py:378
-#: views.py:415
+#: views.py:416
 msgid "Character Audit"
 msgstr "Character-Audit"
 
-#: report.py:786
+#: report.py:807
 msgid ""
 "Characters here with a complete Character Audit. Members not registered in "
 "Auth count as missing."
@@ -648,11 +643,11 @@ msgstr ""
 "Characters hier mit vollständigem Character-Audit. Mitglieder, die nicht in "
 "Auth registriert sind, zählen als fehlend."
 
-#: report.py:1186
+#: report.py:1211
 msgid "Members registered"
 msgstr "Mitglieder registriert"
 
-#: report.py:1193
+#: report.py:1218
 msgid ""
 "Members of the Alliance's Corporations whose character belongs to an account"
 " in Auth. Only Corporations whose member list could be read count."
@@ -661,11 +656,11 @@ msgstr ""
 "in Auth gehört. Es zählen nur Corporations, deren Mitgliederliste gelesen "
 "werden konnte."
 
-#: report.py:1203
+#: report.py:1228
 msgid "Character Audit complete"
 msgstr "Character-Audit vollständig"
 
-#: report.py:1210
+#: report.py:1235
 msgid ""
 "Characters with a complete corptools Character Audit: present, all scopes "
 "granted, up to date. Members not registered in Auth count as missing."
@@ -674,7 +669,7 @@ msgstr ""
 "Scopes erteilt, aktuell. Mitglieder, die nicht in Auth registriert sind, "
 "zählen als fehlend."
 
-#: report.py:1220
+#: report.py:1245
 #, python-format
 msgid "%(app)s working"
 msgstr "%(app)s funktioniert"
@@ -944,8 +939,8 @@ msgid "List"
 msgstr "Liste"
 
 #: templates/eos_auth_monitor/corporation.html:100
-msgid "A GM moved ISK for a character of these mains."
-msgstr "Ein GM hat ISK für einen Character dieser Mains bewegt."
+msgid "A GM moved ISK for these characters."
+msgstr "Ein GM hat ISK für diese Characters bewegt."
 
 #: templates/eos_auth_monitor/corporation.html:113
 msgid ""
@@ -1030,7 +1025,6 @@ msgid "registered"
 msgstr "registriert"
 
 #: templates/eos_auth_monitor/dashboard.corporation.html:29
-#: templates/eos_auth_monitor/dashboard.corporation.html:48
 #: templates/eos_auth_monitor/index.html:99
 #: templates/eos_auth_monitor/index.html:150
 #: templates/eos_auth_monitor/partials/corporation-header.html:16
@@ -1040,6 +1034,7 @@ msgstr "Mains"
 
 #: templates/eos_auth_monitor/dashboard.corporation.html:35
 #: templates/eos_auth_monitor/dashboard.corporation.html:42
+#: templates/eos_auth_monitor/dashboard.corporation.html:48
 #: templates/eos_auth_monitor/index.html:104
 #: templates/eos_auth_monitor/index.html:146
 #: templates/eos_auth_monitor/partials/corporation-header.html:19
@@ -1202,8 +1197,8 @@ msgstr "Spione"
 
 #: templates/eos_auth_monitor/index.html:122
 #: templates/eos_auth_monitor/index.html:159
-msgid "Mains with GM transactions in eos-tax in the account"
-msgstr "Mains mit GM-Transaktionen in eos-tax im Account"
+msgid "Characters with GM transactions in eos-tax"
+msgstr "Characters mit GM-Transaktionen in eos-tax"
 
 #: templates/eos_auth_monitor/index.html:133
 msgid "No Corporation of the Alliance is known to Auth."
@@ -1242,17 +1237,22 @@ msgstr "Die Namen als CSV-Datei herunterladen"
 msgid "Director of the main's Corporation"
 msgstr "Director der Corporation des Mains"
 
+#: templates/eos_auth_monitor/partials/gm-badge.html:3
+msgid "A GM moved ISK against GM X in eos-tax."
+msgstr "Ein GM hat in eos-tax ISK gegen GM X bewegt."
+
 #: templates/eos_auth_monitor/partials/gm-tile.html:8
-msgid "Mains with GM transactions in the account"
-msgstr "Mains mit GM-Transaktionen im Account"
+msgid "Characters with GM transactions"
+msgstr "Characters mit GM-Transaktionen"
 
 #: templates/eos_auth_monitor/partials/gm-tile.html:10
 msgid ""
-"Mains with a GM transaction in eos-tax anywhere in their account, alts in "
-"other Corporations included. Only shown to its viewers."
+"Characters with a GM transaction in eos-tax, of every account with a card "
+"here - alts in other Corporations included. Only shown to its viewers."
 msgstr ""
-"Mains mit einer GM-Transaktion in eos-tax irgendwo in ihrem Account, Alts in"
-" anderen Corporations eingeschlossen. Nur für dessen Betrachter sichtbar."
+"Characters mit einer GM-Transaktion in eos-tax, aus jedem Account mit einer "
+"Karte hier - Alts in anderen Corporations eingeschlossen. Nur für dessen "
+"Betrachter sichtbar."
 
 #: templates/eos_auth_monitor/partials/help.html:8
 msgid "Help"
@@ -1443,7 +1443,7 @@ msgstr[1] ""
 "Die Mitgliederlisten von %(counter)s Corporations konnten nicht gelesen "
 "werden; deren unbekannte Characters fehlen hier."
 
-#: templates/eos_auth_monitor/unknown_characters.html:14 views.py:456
+#: templates/eos_auth_monitor/unknown_characters.html:14 views.py:458
 msgid "Unknown characters"
 msgstr "Unbekannte Characters"
 
@@ -1498,15 +1498,15 @@ msgstr "Name"
 msgid "Problem"
 msgstr "Problem"
 
-#: views.py:472
+#: views.py:474
 msgid "Settings saved."
 msgstr "Einstellungen gespeichert."
 
-#: views.py:474
+#: views.py:476
 msgid "Settings saved. The overview is being rebuilt."
 msgstr "Einstellungen gespeichert. Die Übersicht wird neu aufgebaut."
 
-#: views.py:478
+#: views.py:480
 msgid ""
 "Settings saved, but the task queue is not reachable: the overview is rebuilt"
 " once it is back."
@@ -1514,11 +1514,11 @@ msgstr ""
 "Einstellungen gespeichert, aber die Task-Warteschlange ist nicht erreichbar:"
 " Die Übersicht wird neu aufgebaut, sobald sie wieder da ist."
 
-#: views.py:502
+#: views.py:504
 msgid "The overview is being rebuilt."
 msgstr "Die Übersicht wird neu aufgebaut."
 
-#: views.py:504
+#: views.py:506
 msgid "The rebuild could not be started: the task queue is not reachable."
 msgstr ""
 "Der Neuaufbau konnte nicht gestartet werden: Die Task-Warteschlange ist "

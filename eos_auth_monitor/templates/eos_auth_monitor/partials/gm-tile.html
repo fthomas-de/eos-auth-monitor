@@ -1,13 +1,13 @@
 {% load i18n %}
-{# eos-tax's GM transactions as a count (`gm_count`), linked to its GM Transactions page; pink, apart from the yellow spy markers #}
+{# eos-tax's GM transactions as a count (`gm_count`), linked to its GM Transactions page; pink, apart from the cyan spy markers #}
 <div class="card h-100 text-center eos-auth-monitor-gm-tile">
     <div class="card-body position-relative">
         <i class="fas fa-sack-dollar fa-lg mb-2"></i>
         <div class="fs-3 fw-bold{% if not gm_count %} text-success{% endif %}"{% if gm_count %} style="color: var(--bs-pink)"{% endif %}>{{ gm_count }}</div>
         <div class="small">{% translate "GM transactions" %}</div>
-        <div class="small text-body-secondary">{% translate "Mains with GM transactions in the account" %}</div>
+        <div class="small text-body-secondary">{% translate "Characters with GM transactions" %}</div>
         <a href="{% url 'eos_tax:gm_transactions' %}" class="stretched-link" aria-label="{% translate 'GM transactions' %}"></a>
-        {% translate "Mains with a GM transaction in eos-tax anywhere in their account, alts in other Corporations included. Only shown to its viewers." as help_text %}
+        {% translate "Characters with a GM transaction in eos-tax, of every account with a card here - alts in other Corporations included. Only shown to its viewers." as help_text %}
         {% include "eos_auth_monitor/partials/help.html" with corner=True %}
     </div>
 </div>

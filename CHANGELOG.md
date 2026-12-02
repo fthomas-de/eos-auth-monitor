@@ -7,6 +7,30 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.1.3] - 2026-12-02
+
+### Added
+
+- **Capital in contract gets the red warning triangle** at the character on
+  the account page, like any other problem, and ranks with the problems there.
+- **The Character Audit lists show eos-spy-network's markers and eos-tax's GM
+  transactions** beside the checks, for their viewers. Whether a main or
+  character is complete stays corptools' audit, as on the tiles.
+
+### Changed
+
+- **GM transactions are counted by characters.** A GM transaction still marks
+  the whole account's card, but the Corporation tile, the *GM* column, the
+  cockpit tile, the to-do list, its CSV and both dashboard widgets now count
+  and name the characters, alts in other Corporations included.
+- **Spy and GM tags look the same everywhere**, with their description as
+  tooltip; the check tags on the main cards got their tooltip as well.
+
+### Fixed
+
+- **The *My Corporation* widget shows Corporation problems in red**, as the
+  Corporation page does, not in the warning colour.
+
 ## [0.1.2] - 2026-12-02
 
 ### Added

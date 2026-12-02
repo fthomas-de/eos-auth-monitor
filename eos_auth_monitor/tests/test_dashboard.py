@@ -163,7 +163,12 @@ class TestCorporationWidget(DashboardTestCase):
         self.snapshot.data["corporations"][0]["problems"] = [{"check": "corp_audit_missing", "detail": []}]
         self.snapshot.save()
 
-        self.assertIn("text-bg-warning", render(dashboard_corporation, self.ceo))
+        # red, as in the Corporation page's header: they count as problems
+        self.assertIn(
+            '<span class="badge text-bg-danger text-wrap" title="The Corporation has no corptools Corporation Audit.">'
+            "Corporation audit missing</span>",
+            render(dashboard_corporation, self.ceo),
+        )
 
     def test_should_link_to_the_own_corporation(self):
         html = render(dashboard_corporation, self.ceo)
@@ -255,14 +260,14 @@ class TestSpyAndGm(DashboardTestCase):
         self.assertRegex(html, r"ISK with hostiles</span>\s*<span[^>]*>\s*1 character\s*<")
         self.assertRegex(html, r"GM transactions</span>\s*<span[^>]*>\s*1 character\s*<")
         # in eos-spy-network's colour, not as a check
-        self.assertIn('<span class="badge text-bg-info text-wrap" title="A capital ship in a contract.">', html)
+        self.assertIn('<span class="badge text-bg-info text-wrap eos-auth-monitor-spy-tag" title="A capital ship in a contract.">', html)
 
     def test_should_count_the_corporations_markers_and_gm_transactions_as_its_page(self):
         html = render(dashboard_corporation, self.ceo)
 
         self.assertRegex(html, r"Capital in contract</span>\s*<span[^>]*>Characters: 1<")
         self.assertRegex(html, r"ISK with hostiles</span>\s*<span[^>]*>Characters: 1<")
-        self.assertRegex(html, r"GM transactions</span>\s*<span[^>]*>Mains: 1<")
+        self.assertRegex(html, r"GM transactions</span>\s*<span[^>]*>Characters: 1<")
 
     def test_should_show_nothing_of_them_without_their_permissions(self):
         self.spy_viewer.return_value = False
@@ -271,8 +276,8 @@ class TestSpyAndGm(DashboardTestCase):
         for widget, user in ((dashboard_own, self.member), (dashboard_corporation, self.ceo)):
             with self.subTest(widget.__name__):
                 html = render(widget, user)
-                self.assertNotIn("eos-auth-monitor-spy-todo", html)
-                self.assertNotIn("eos-auth-monitor-gm-todo", html)
+                self.assertNotIn("eos-auth-monitor-spy-", html)
+                self.assertNotIn("eos-auth-monitor-gm-", html)
 
     def test_should_leave_the_markers_out_silently_when_eos_spy_network_fails(self):
         self.spy_markers.side_effect = RuntimeError("eos-spy-network broke")
@@ -281,8 +286,17 @@ class TestSpyAndGm(DashboardTestCase):
         with self.assertLogs("extensions.eos_auth_monitor.views", "ERROR"):
             html = render(dashboard_own, self.member)
 
-        self.assertNotIn("eos-auth-monitor-spy-todo", html)
-        self.assertIn("eos-auth-monitor-gm-todo", html)
+        self.assertNotIn("eos-auth-monitor-spy-", html)
+        self.assertIn("eos-auth-monitor-gm-marker", html)
+
+    def test_should_count_a_gm_transaction_of_an_alt_in_another_corporation(self):
+        # the card is the whole account's: an alt counted in 2002 still shows on My account
+        self.snapshot.data["corporations"][0]["accounts"][0]["characters"][2] = character_row(9902, corporation_id=2002)
+        self.snapshot.save()
+
+        html = render(dashboard_own, self.member)
+
+        self.assertRegex(html, r"GM transactions</span>\s*<span[^>]*>\s*1 character\s*<")
 
     def test_should_turn_red_for_markers_alone(self):
         fine = make_user("fine", VIEW_OWN, corporation_id=2002)
@@ -297,7 +311,7 @@ class TestSpyAndGm(DashboardTestCase):
 
         for html in (own, corporation):
             self.assertIn('class="card h-100 border-danger"', html)
-            self.assertIn("eos-auth-monitor-spy-todo", html)
+            self.assertIn("eos-auth-monitor-spy-tag", html)
         self.assertNotIn("No character of this account has a problem.", own)
         self.assertNotIn("Nothing to do.", corporation)
 

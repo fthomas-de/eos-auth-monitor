@@ -3,7 +3,7 @@
 {# The viewer's own account in short on Alliance Auth's dashboard, laid out like eos-invoices' widget; the details are on My account. #}
 <div id="eos-auth-monitor-dashboard-own" class="col-12 col-xl-4 mb-3">
     {# eos-spy-network's markers and eos-tax's GM transactions make it red, as on a main's card #}
-    <div class="card h-100 {% if account.has_problems or account.spy_markers or account.gm_character_count %}border-danger{% elif account.has_warnings %}border-warning{% else %}border-success{% endif %}">
+    <div class="card h-100 {% if account.has_problems or account.spy_markers or account.has_gm %}border-danger{% elif account.has_warnings %}border-warning{% else %}border-success{% endif %}">
         <div class="card-body d-flex flex-column">
             {# named after the tab it links to, so it tells itself apart from the Corporation widget beside it #}
             {% translate "My account" as widget_title %}
@@ -15,7 +15,7 @@
                 <span class="text-nowrap">{% include "eos_auth_monitor/partials/service-icons.html" with inline=True %}</span>
             </div>
 
-            {% if account.has_problems or account.has_warnings or account.spy_markers or account.gm_character_count %}
+            {% if account.has_problems or account.has_warnings or account.spy_markers or account.has_gm %}
                 <ul class="list-group list-group-flush mb-2">
                     {% for check, count in account.keyword_counts %}
                         <li class="list-group-item d-flex align-items-center gap-2 px-0">
@@ -35,18 +35,18 @@
                     {% endfor %}
                     {# eos-spy-network's and eos-tax's findings, for their viewers only #}
                     {% for marker, count in account.spy_counts %}
-                        <li class="list-group-item d-flex align-items-center gap-2 px-0 eos-auth-monitor-spy-todo">
-                            <span class="badge text-bg-info text-wrap" title="{{ marker.description }}"><i class="fas fa-user-secret"></i> {{ marker.label }}</span>
+                        <li class="list-group-item d-flex align-items-center gap-2 px-0 eos-auth-monitor-spy-marker">
+                            {% include "eos_auth_monitor/partials/spy-badge.html" %}
                             <span class="small text-body-secondary ms-auto text-nowrap">
                                 {% blocktranslate count counter=count context "EVE jargon" %}{{ counter }} character{% plural %}{{ counter }} characters{% endblocktranslate %}
                             </span>
                         </li>
                     {% endfor %}
-                    {% if account.gm_character_count %}
-                        <li class="list-group-item d-flex align-items-center gap-2 px-0 eos-auth-monitor-gm-todo">
-                            <span class="badge text-wrap text-white" style="background-color: var(--bs-pink)"><i class="fas fa-sack-dollar"></i> {% translate "GM transactions" %}</span>
+                    {% if account.has_gm %}
+                        <li class="list-group-item d-flex align-items-center gap-2 px-0 eos-auth-monitor-gm-marker">
+                            {% include "eos_auth_monitor/partials/gm-badge.html" %}
                             <span class="small text-body-secondary ms-auto text-nowrap">
-                                {% blocktranslate count counter=account.gm_character_count context "EVE jargon" %}{{ counter }} character{% plural %}{{ counter }} characters{% endblocktranslate %}
+                                {% blocktranslate count counter=account.gm_names|length context "EVE jargon" %}{{ counter }} character{% plural %}{{ counter }} characters{% endblocktranslate %}
                             </span>
                         </li>
                     {% endif %}

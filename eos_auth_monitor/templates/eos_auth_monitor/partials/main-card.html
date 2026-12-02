@@ -35,17 +35,17 @@
                 {% endif %}
                 <div class="d-flex flex-wrap gap-1">
                     {% for check in account.keywords %}
-                        <span class="badge text-bg-danger text-wrap">{{ check.label }}</span>
+                        <span class="badge text-bg-danger text-wrap" title="{{ check.description }}">{{ check.label }}</span>
                     {% endfor %}
                     {% for check in account.warning_keywords %}
-                        <span class="badge text-bg-warning text-wrap">{{ check.label }}</span>
+                        <span class="badge text-bg-warning text-wrap" title="{{ check.description }}">{{ check.label }}</span>
                     {% endfor %}
                     {# eos-spy-network's and eos-tax's findings, for their viewers only #}
                     {% for marker in account.spy_markers %}
-                        <span class="badge text-bg-info text-wrap eos-auth-monitor-spy-tag"><i class="fas fa-user-secret"></i> {{ marker.label }}</span>
+                        {% include "eos_auth_monitor/partials/spy-badge.html" %}
                     {% endfor %}
                     {% if account.has_gm %}
-                        <span class="badge text-wrap text-white eos-auth-monitor-gm-tag" style="background-color: var(--bs-pink)"><i class="fas fa-sack-dollar"></i> {% translate "GM transactions" %}</span>
+                        {% include "eos_auth_monitor/partials/gm-badge.html" %}
                     {% endif %}
                 </div>
                 {% if not account.visiting or can_view_all %}{% include "eos_auth_monitor/partials/service-icons.html" %}{% endif %}

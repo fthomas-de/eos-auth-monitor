@@ -22,5 +22,8 @@
         {% if not character.problems %}
             <span class="badge text-bg-success eos-auth-monitor-complete">{% translate "No problems" %}</span>
         {% endif %}
+        {# eos-spy-network's and eos-tax's findings, for their viewers only; the audit result stays corptools' #}
+        {% if account.spy_shown %}{% for marker in character.spy %}{% include "eos_auth_monitor/partials/spy-badge.html" %}{% endfor %}{% endif %}
+        {% if account.gm_shown and character.gm %}{% include "eos_auth_monitor/partials/gm-badge.html" %}{% endif %}
     </td>
 </tr>

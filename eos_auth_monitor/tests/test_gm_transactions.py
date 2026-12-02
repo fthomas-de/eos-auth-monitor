@@ -73,14 +73,17 @@ class TestReport(MonitorTestCase):
         self.assertFalse(report.corporation(2001).gm_shown)
         self.assertEqual(report.corporation(2001).gm_accounts, [])
 
-    def test_should_count_the_mains_whose_account_has_one(self):
+    def test_should_mark_the_accounts_and_count_their_characters(self):
         report = found({1102, 1103, 2201})
 
         # 11's whole account counts in 2001 and, by its card there (1103), in 2002 as well
         self.assertEqual([account.user_id for account in report.corporation(2001).gm_accounts], [11])
         self.assertEqual([account.user_id for account in report.corporation(2002).gm_accounts], [11, 22])
+        # its two characters wherever the account has a card
+        self.assertEqual([name for name, _account in report.corporation(2001).gm_entries], ["Char 1102", "Char 1103"])
+        self.assertEqual(len(report.corporation(2002).gm_entries), 3)
         # the cockpit sums the Corporations, as the spy tile does
-        self.assertEqual(report.gm_count, 3)
+        self.assertEqual(report.gm_count, 5)
 
     def test_should_mark_the_main_by_an_alt_in_another_corporation(self):
         report = found({1103})
@@ -115,14 +118,19 @@ class TestReport(MonitorTestCase):
         self.assertEqual(corporation.gm_accounts, [])
         self.assertFalse(corporation.unrated_other_mains[0].alts[0].gm)
 
-    def test_should_name_the_mains_in_the_todo_and_export(self):
+    def test_should_name_the_characters_in_the_todo_and_export(self):
         corporation = found({1103, 2201}).corporation(2002)
 
-        self.assertEqual(corporation.gm_names, "Char 1101, Char 2201")
+        self.assertEqual(corporation.gm_names, "Char 1103, Char 2201")
         self.assertEqual(
             [(row.group, row.name) for row in corporation.todo_rows if row.group == "gm_transactions"],
-            [("gm_transactions", "Char 1101"), ("gm_transactions", "Char 2201")],
+            [("gm_transactions", "Char 1103"), ("gm_transactions", "Char 2201")],
         )
+
+    def test_should_name_a_main_outside_the_alliance_and_its_alt(self):
+        corporation = found({9002, 9900}, other_mains=[OUTSIDE]).corporation(2002)
+
+        self.assertEqual(corporation.gm_names, "Outside alt, Outside main")
 
     def test_should_change_no_problem_count(self):
         plain = found().corporation(2001)
@@ -276,13 +284,13 @@ class TestViews(ViewTestCase):
         self.assertRegex(content, r'eos-auth-monitor-gm-tile[\s\S]*?<div class="fs-3 fw-bold text-success">0</div>')
         self.assertNotIn("eos-auth-monitor-gm-todo", content)
 
-    def test_should_list_the_mains_in_a_pink_todo_linked_to_their_pages(self):
+    def test_should_list_the_characters_in_a_pink_todo_linked_to_their_mains(self):
         content = self.get(self.gm_leader, "corporation", 2002).content.decode()
         todo = content[content.index("eos-auth-monitor-gm-todo"):content.index("Mains of this Corporation")]
 
         self.assertIn('style="background-color: var(--bs-pink)"', todo)
-        self.assertIn('data-eos-auth-monitor-copy="Char 1101, Char 2201"', todo)
-        self.assertIn(f'href="{reverse("eos_auth_monitor:account", args=[11])}">Char 1101</a>', todo)
+        self.assertIn('data-eos-auth-monitor-copy="Char 1102, Char 2201"', todo)
+        self.assertIn(f'href="{reverse("eos_auth_monitor:account", args=[11])}">Char 1102</a>', todo)
         self.assertIn(f'href="{reverse("eos_auth_monitor:account", args=[22])}">Char 2201</a>', todo)
 
     def test_should_tag_the_main_cards(self):
@@ -297,7 +305,7 @@ class TestViews(ViewTestCase):
         url = reverse("eos_auth_monitor:corporation_export", args=[2002])
         self.client.force_login(self.gm_leader)
         response = self.client.get(url, {"group": "gm_transactions"})
-        self.assertEqual(response.content.decode("utf-8-sig").split(), ["Name", "Char", "1101", "Char", "2201"])
+        self.assertEqual(response.content.decode("utf-8-sig").split(), ["Name", "Char", "1102", "Char", "2201"])
 
         self.client.force_login(self.leader)
         self.assertEqual(self.client.get(url, {"group": "gm_transactions"}).status_code, 404)
@@ -370,12 +378,19 @@ class TestViews(ViewTestCase):
         todo = content[content.index("eos-auth-monitor-gm-todo"):content.index("Mains of this Corporation")]
         self.assertIn("Outside main", todo)
         self.assertNotIn(reverse("eos_auth_monitor:account", args=[99]), content)
+        # its alt here and its main outside, both by name
         tile = content[content.index("eos-auth-monitor-gm-tile"):content.index("eos-auth-monitor-todos")]
-        self.assertIn('style="color: var(--bs-pink)">1</div>', tile)
+        self.assertIn('style="color: var(--bs-pink)">2</div>', tile)
 
         url = reverse("eos_auth_monitor:corporation_export", args=[2002])
         response = self.client.get(url, {"group": "gm_transactions"})
-        self.assertEqual(response.content.decode("utf-8-sig").split(), ["Name", "Outside", "main"])
+        self.assertEqual(response.content.decode("utf-8-sig").split(), ["Name", "Outside", "alt", "Outside", "main"])
+
+    def test_should_tag_the_character_audit_lists_for_its_viewers_only(self):
+        for page, args in (("corporation_character_audit", (2002,)), ("character_audit", ())):
+            with self.subTest(page):
+                self.assertContains(self.get(self.gm_leader, page, *args), "eos-auth-monitor-gm-tag")
+                self.assertNotContains(self.get(self.leader, page, *args), "eos-auth-monitor-gm-")
 
     def test_should_show_a_main_outside_the_alliance_only_to_its_viewers(self):
         self.outside_main()

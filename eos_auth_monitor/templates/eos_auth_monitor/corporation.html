@@ -24,7 +24,7 @@
                         <div class="col">{% include "eos_auth_monitor/partials/spy-tile.html" with spy_count=corporation.spy_characters|length %}</div>
                     {% endif %}
                     {% if corporation.gm_shown %}
-                        <div class="col">{% include "eos_auth_monitor/partials/gm-tile.html" with gm_count=corporation.gm_accounts|length %}</div>
+                        <div class="col">{% include "eos_auth_monitor/partials/gm-tile.html" with gm_count=corporation.gm_entries|length %}</div>
                     {% endif %}
                     {% for gauge in corporation.service_counts %}
                         <div class="col">
@@ -79,7 +79,7 @@
                             {# eos-spy-network's markers, per character where it counts; only for its viewers #}
                             <li class="list-group-item eos-auth-monitor-spy-todo">
                                 <div class="d-flex flex-wrap align-items-center gap-2 mb-1">
-                                    <span class="badge text-bg-info text-wrap"><i class="fas fa-user-secret"></i> {{ todo.marker.label }}</span>
+                                    {% include "eos_auth_monitor/partials/spy-badge.html" with marker=todo.marker %}
                                     <span class="badge text-bg-secondary">{{ todo.characters|length }}</span>
                                     <span class="small text-body-secondary me-auto">{{ todo.marker.description }}</span>
                                     {% include "eos_auth_monitor/partials/copy-button.html" with names=todo.names %}
@@ -92,17 +92,17 @@
                             </li>
                         {% endfor %}
                         {% if corporation.gm_accounts %}
-                            {# eos-tax's GM transactions, per main whose account has one; only for its viewers #}
+                            {# eos-tax's GM transactions, per character of the marked accounts; only for its viewers #}
                             <li class="list-group-item eos-auth-monitor-gm-todo">
                                 <div class="d-flex flex-wrap align-items-center gap-2 mb-1">
-                                    <span class="badge text-wrap text-white" style="background-color: var(--bs-pink)"><i class="fas fa-sack-dollar"></i> {% translate "GM transactions" %}</span>
-                                    <span class="badge text-bg-secondary">{{ corporation.gm_accounts|length }}</span>
-                                    <span class="small text-body-secondary me-auto">{% translate "A GM moved ISK for a character of these mains." %}</span>
+                                    {% include "eos_auth_monitor/partials/gm-badge.html" %}
+                                    <span class="badge text-bg-secondary">{{ corporation.gm_entries|length }}</span>
+                                    <span class="small text-body-secondary me-auto">{% translate "A GM moved ISK for these characters." %}</span>
                                     {% include "eos_auth_monitor/partials/copy-button.html" with names=corporation.gm_names %}
                                     {% include "eos_auth_monitor/partials/csv-button.html" with group="gm_transactions" %}
                                 </div>
                                 <div class="small text-break">
-                                    {% for account in corporation.gm_accounts %}{% if account.visiting and not can_view_all or account.unrated %}{{ account.main_name }}{% else %}<a href="{% url 'eos_auth_monitor:account' account.user_id %}">{{ account.main_name }}</a>{% endif %}{% if not forloop.last %}, {% endif %}{% endfor %}
+                                    {% for name, account in corporation.gm_entries %}{% if account.visiting and not can_view_all or account.unrated %}{{ name }}{% else %}<a href="{% url 'eos_auth_monitor:account' account.user_id %}">{{ name }}</a>{% endif %}{% if not forloop.last %}, {% endif %}{% endfor %}
                                 </div>
                             </li>
                         {% endif %}
@@ -167,10 +167,10 @@
                                         {% if other.spy_markers or other.has_gm %}
                                             <div class="d-flex flex-wrap gap-1 mt-1">
                                                 {% for marker in other.spy_markers %}
-                                                    <span class="badge text-bg-info text-wrap eos-auth-monitor-spy-tag"><i class="fas fa-user-secret"></i> {{ marker.label }}</span>
+                                                    {% include "eos_auth_monitor/partials/spy-badge.html" %}
                                                 {% endfor %}
                                                 {% if other.has_gm %}
-                                                    <span class="badge text-wrap text-white eos-auth-monitor-gm-tag" style="background-color: var(--bs-pink)"><i class="fas fa-sack-dollar"></i> {% translate "GM transactions" %}</span>
+                                                    {% include "eos_auth_monitor/partials/gm-badge.html" %}
                                                 {% endif %}
                                             </div>
                                         {% endif %}

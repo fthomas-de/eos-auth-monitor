@@ -233,7 +233,14 @@ section.
   account* page (its dashboard widget shows them, see above).
 - Except *Capital in contract*: it stays a cyan spy tag, but counts as a
   problem everywhere the viewer sees it - problem character and account,
-  counts, order, colours. Not in the smart filter, which has no viewer.
+  counts, order, colours, the red warning triangle at the character on the
+  account page. Not in the smart filter, which has no viewer; the smart filter
+  stays as it is (asked 2026-12-02, nothing added).
+- The Character Audit lists (cockpit and Corporation) show every spy marker
+  and the GM tag beside the checks, for their viewers (2026-12-02). Their
+  "complete" and the order stay corptools' audit, like the tiles they open.
+- One tag per app, the same everywhere: `partials/spy-badge.html` (its
+  description as tooltip) and `partials/gm-badge.html`.
 - Read from its API on every page view, nothing in the snapshot. An exception
   there leaves the markers out of that page, logged with its traceback and
   with a notice to the viewer (2026-11-26); likewise for eos-tax.
@@ -253,9 +260,11 @@ section.
   `gm_bots_access`, eos-tax's own rule for the tab - the API checks none.
 - A GM transaction marks the whole account (any character, also outside the
   Alliance), for every viewer, on own and visiting cards and on cards of mains
-  outside the Alliance. Counted by mains: Corporation tile and *GM* column
-  count the mains, the cockpit sums the Corporations - an account with cards
-  in two Corporations counts twice there (told, kept).
+  outside the Alliance. Counted by characters (2026-12-02, before by mains):
+  Corporation tile, *GM* column, to-do, CSV and both widgets count and name
+  the GM characters of the marked accounts, alts elsewhere included; the
+  cockpit sums the Corporations - a character of an account with cards in two
+  Corporations counts twice there (told, kept).
 - The cockpit and Corporation tiles link to eos-tax; the *GM* column does not
   ("das macht die kachel oben ja schon").
 - The account page's GM link searches eos-tax for the main's name
@@ -268,7 +277,8 @@ section.
 - Yellow warnings, pink GM transactions (`var(--bs-pink)`; not yellow or
   orange), cyan spy markers (`text-bg-info`, counts `text-info-emphasis` -
   purple read badly in AA's dark theme), red problems; a 0 stays green.
-- Corporation problems red in the header: they count as problems.
+- Corporation problems red in the header and on the *My Corporation* widget:
+  they count as problems.
 - The Help mode switch is green while on: the theme's primary colour vanished
   on the navbar.
 

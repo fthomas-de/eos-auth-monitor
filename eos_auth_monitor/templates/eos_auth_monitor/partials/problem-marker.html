@@ -1,3 +1,3 @@
 {% load i18n %}
-{# Marks a problem character in a list; a whole red row drowns the text on dark themes. #}
-{% if character.problems %}<i class="fas fa-triangle-exclamation text-danger flex-shrink-0 eos-auth-monitor-problem" title="{% translate 'Problems' %}"></i>{% elif character.warnings %}<i class="fas fa-triangle-exclamation text-warning flex-shrink-0 eos-auth-monitor-warning-marker" title="{% translate 'Warnings' %}"></i>{% endif %}
+{# Marks a problem character in a list - Capital in contract one of them; a whole red row drowns the text on dark themes. #}
+{% if character.problems or character.capital_contract and account.spy_shown %}<i class="fas fa-triangle-exclamation text-danger flex-shrink-0 eos-auth-monitor-problem" title="{% translate 'Problems' %}"></i>{% elif character.warnings %}<i class="fas fa-triangle-exclamation text-warning flex-shrink-0 eos-auth-monitor-warning-marker" title="{% translate 'Warnings' %}"></i>{% endif %}

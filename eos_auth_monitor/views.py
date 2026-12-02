@@ -337,7 +337,7 @@ def corporation_service(request, corporation_id, service_key):
 
 def _corporation_list(request, corporation_id, template, label, available) -> HttpResponse:
     """A list behind one of the Corporation page's app tiles; 404 where ``available`` says it has none."""
-    report = _report()
+    report = _report(request)
     corporation = _visible_corporation(request, report, corporation_id)
     if corporation is None or not available(report, corporation):
         raise Http404
@@ -402,8 +402,9 @@ def service(request, service_key):
 
 @any_permission_required(VIEW_ALL)
 def character_audit(request):
-    """Every main of the Alliance with the character checks its account fails, like a service list."""
-    report = _report()
+    """Every main of the Alliance with the character checks its account fails, like a service list; eos-spy-network's
+    and eos-tax's findings beside them for their viewers."""
+    report = _report(request)
     if report is None or not report.has_character_checks:
         raise Http404
     rows = report.accounts_by_problems()
@@ -414,7 +415,8 @@ def character_audit(request):
             **_state(report),
             "location": _("Character Audit"),
             "rows": rows,
-            "complete": sum(not account.has_problems for _, account in rows),
+            # corptools' checks only, as the tile: Capital in contract is a problem, but no failed audit
+            "complete": sum(not account.keywords for _, account in rows),
         },
     )
 
