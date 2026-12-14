@@ -2545,6 +2545,51 @@ class TestTileLists(ViewTestCase):
         self.assertEqual(self.rows(response), [("member", "Char 2201")])
         self.assertContains(response, 'class="alert alert-warning small eos-auth-monitor-note"')
 
+    def test_should_name_each_characters_corporation_in_the_character_audit_list(self):
+        snapshot = Snapshot.objects.get()
+        # an alt outside the Alliance counts with its main, here
+        snapshot.data["corporations"][0]["accounts"][0]["characters"].append(character_row(1103, corporation_id=4001))
+        snapshot.save()
+
+        content = self.get(self.ceo, "corporation_character_audit", 2001).content.decode()
+
+        # the partial's lines leave whitespace around the name
+        pattern = re.compile(r'<tr class="eos-auth-monitor-(\w+)[^"]*">.*?class="text-break">([^<]*)<.*?<td class="text-break">\s*([^<]*?)\s*</td>', re.DOTALL)
+        self.assertEqual(
+            pattern.findall(content),
+            [
+                ("audited", "Char 1102", "Corp 2001 [C2001]"),
+                ("unknown", "Stranger", "Corp 2001 [C2001]"),
+                ("audited", "Char 1101", "Corp 2001 [C2001]"),
+                ("audited", "Char 1103", "Corp 4001 [C4001]"),
+            ],
+        )
+
+    def button(self, name, corporation_id):
+        return f'<a href="{reverse(f"eos_auth_monitor:{name}", args=[corporation_id])}" class="btn btn-sm btn-outline-secondary'
+
+    def test_should_link_both_lists_in_the_header_of_the_other_pages_of_a_corporation(self):
+        for page, args in (("corporation_service", (2001, "discord")), ("corporation_registered", (2001,)), ("account", (11,))):
+            response = self.get(self.leader, page, *args)
+            for name in ("corporation_registered", "corporation_character_audit"):
+                with self.subTest(page=page, name=name):
+                    self.assertContains(response, self.button(name, 2001))
+
+    def test_should_keep_the_lists_once_on_the_corporation_page(self):
+        response = self.get(self.leader, "corporation", 2001)
+
+        # the tiles link them; the header there has no buttons
+        for name in ("corporation_registered", "corporation_character_audit"):
+            self.assertContains(response, f'href="{reverse(f"eos_auth_monitor:{name}", args=[2001])}"', count=1)
+
+    def test_should_show_the_count_on_the_registered_button_where_the_list_was_unreadable(self):
+        self.unread()
+
+        content = self.get(self.leader, "account", 22).content.decode()
+
+        self.assertRegex(content, re.compile(re.escape(self.button("corporation_registered", 2002)) + r'[^"]*">.*?<span class="text-nowrap">1</span>', re.DOTALL))
+        self.assertNotIn("/None", content)
+
 
 class TestHelpMode(ViewTestCase):
     """The navbar's Help mode switch, on by default and remembered per user, and the question marks it hides (help.js)."""

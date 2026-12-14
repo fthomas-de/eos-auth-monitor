@@ -7,6 +7,20 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.1.5] - 2026-12-14
+
+### Added
+
+- **A Corporation column in a Corporation's Character Audit list**: each
+  character's Corporation, so an alt outside the Alliance, counted with its
+  main, stands out.
+
+### Changed
+
+- **The header of a Corporation's pages links every list**: *Registered in
+  Auth* and *Character Audit* are buttons like the services, so the service
+  lists, both lists and the account page lead to each other.
+
 ## [0.1.4] - 2026-12-02
 
 ### Changed

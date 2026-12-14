@@ -12,6 +12,8 @@
         {# a main elsewhere: its account page belongs to its own Corporation's viewers #}
         {% if account.visiting and not can_view_all %}{{ account.main_name }}{% else %}<a href="{% url 'eos_auth_monitor:account' account.user_id %}">{{ account.main_name }}</a>{% endif %}
     </td>
+    {# this Corporation, or one outside the Alliance (counted with the main): neither has a page to link to #}
+    <td class="text-break">{% include "eos_auth_monitor/partials/character-corporation.html" %}</td>
     <td data-order="{% if character.problems %}{{ character.problems|length|add:1 }}{% else %}0{% endif %}">
         {% for problem in character.problems %}
             <span class="badge text-bg-danger text-wrap" title="{{ problem.check.description }}">{{ problem.check.label }}</span>

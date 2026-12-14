@@ -17,6 +17,7 @@
                         <tr>
                             <th>{% translate "Character" context "EVE jargon" %}</th>
                             <th>{% translate "Main" context "EVE jargon" %}</th>
+                            <th>{% translate "Corporation" context "EVE jargon" %}</th>
                             <th>{{ row.label }}</th>
                         </tr>
                     </thead>
@@ -34,6 +35,8 @@
                                     </div>
                                 </td>
                                 <td data-order="">-</td>
+                                {# a member of the Corporation's list: this Corporation #}
+                                <td class="text-break">{{ corporation.name }} [{{ corporation.ticker }}]</td>
                                 <td data-order="1">{% include "eos_auth_monitor/partials/unknown-status.html" with in_auth=entry.in_auth %}</td>
                             </tr>
                         {% endfor %}
